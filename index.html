@@ -1952,9 +1952,15 @@
       try {
         const { data, error } = await authClient.auth.getSession();
         if (error) throw error;
-        authUser = data.session?.user || null;
-        syncAccount();
-        if (authUser) showDashboard();
+    authUser = data.session?.user || null;
+    syncAccount();
+
+    if (authUser) {
+      showDashboard();
+    } else {
+     setAuthMode("login");
+     showLogin();
+    }
       } catch (error) {
         console.error("Could not restore the Supabase session.", error);
         $("#login-notice").textContent = "Could not restore your sign-in session. Please log in again.";
