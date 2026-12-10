@@ -1,0 +1,2973 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Build your JEE Main, JEE Advanced, and MHT CET prep with focused flashcards, original practice questions, and progress tracking.">
+  <meta name="robots" content="index, follow">
+  <title>Prepwise — JEE & MHT CET Study Space</title>
+  <script>
+    try {
+      if (localStorage.getItem("prepwise-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (error) {
+      console.error("Could not read the Prepwise theme preference.", error);
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202820;
+      --muted: #818980;
+      --line: #e9ece6;
+      --paper: #fff;
+      --canvas: #f7f8f5;
+      --green: #244d3e;
+      --green-soft: #e9f1eb;
+      --lime: #dcf276;
+      --orange: #f1a568;
+      --shadow: 0 12px 36px rgba(34, 51, 39, .06);
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    /* Brighter, playful dashboard styling while keeping study screens readable. */
+    :root {
+      --ink: #171622;
+      --muted: #777584;
+      --line: #ebe9f0;
+      --canvas: #f8f7fb;
+      --green: #28213f;
+      --green-soft: #f0eaff;
+      --lime: #d8ff5f;
+      --orange: #ffad72;
+      --shadow: 0 14px 36px rgba(52, 37, 82, .09);
+    }
+    body { background: radial-gradient(ellipse at 86% 0%, #f0e9ff 0, transparent 27%), var(--canvas); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid #b5d865;
+      outline-offset: 3px;
+    }
+    .app { min-height: 100vh; }
+    .sidebar {
+      width: 238px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      padding: 27px 17px 20px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 37px 7px;
+      color: var(--ink);
+      text-decoration: none;
+      font: 800 21px "Manrope", sans-serif;
+      letter-spacing: -1px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: var(--lime);
+      font-size: 17px;
+      letter-spacing: -2px;
+    }
+    .brand small {
+      display: block;
+      margin-top: -2px;
+      color: #9ba39a;
+      font: 600 9px "DM Sans", sans-serif;
+      letter-spacing: 1.35px;
+    }
+    .nav-label {
+      padding: 0 11px;
+      margin: 0 0 10px;
+      color: #a3aaa1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .nav { display: grid; gap: 5px; }
+    .nav-button {
+      width: 100%;
+      border: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      color: #788078;
+      background: transparent;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .18s ease;
+    }
+    .nav-button:hover { color: var(--green); background: #f5f7f3; }
+    .nav-button.active { color: var(--green); background: var(--green-soft); }
+    .nav-icon { width: 18px; text-align: center; font-size: 16px; }
+    .nav-count {
+      margin-left: auto;
+      padding: 2px 7px;
+      color: #667266;
+      background: #f0f2ed;
+      border-radius: 20px;
+      font-size: 10px;
+    }
+    .sidebar-bottom { margin-top: auto; }
+    .streak-card {
+      padding: 15px;
+      margin: 0 2px 17px;
+      background: #f5f7f1;
+      border: 1px solid #edf0e8;
+      border-radius: 13px;
+    }
+    .streak-title { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; }
+    .streak-fire { color: #e18a4d; }
+    .streak-card p { margin: 8px 0 11px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .streak-days { display: flex; justify-content: space-between; }
+    .streak-days span { width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: #e7eae2; color: #818980; font-size: 8px; }
+    .streak-days span.done { color: #fff; background: #4f785f; }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 7px 0;
+      border-top: 1px solid var(--line);
+    }
+    .avatar { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 50%; background: #f1dfca; color: #765534; font-size: 11px; font-weight: 700; }
+    .profile-name { font-size: 11px; font-weight: 700; }
+    .profile-caption { margin-top: 3px; color: var(--muted); font-size: 9px; }
+
+    .main { margin-left: 238px; }
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4.2%;
+      background: rgba(255,255,255,.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .breadcrumb { color: var(--muted); font-size: 11px; }
+    .breadcrumb strong { color: var(--ink); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 18px; }
+    .search-wrap { position: relative; }
+    .search-wrap:before { content: "⌕"; position: absolute; left: 12px; top: 7px; color: #8f988f; font-size: 19px; transform: rotate(-15deg); }
+    .search {
+      width: 213px;
+      height: 36px;
+      padding: 0 12px 0 34px;
+      border: 1px solid #eaede7;
+      border-radius: 9px;
+      outline: none;
+      background: #fafbf9;
+      font-size: 11px;
+    }
+    .search:focus { border-color: #adc1a9; }
+    .icon-button { width: 34px; height: 34px; position: relative; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #626d62; font-size: 15px; }
+    .icon-button .dot { position: absolute; width: 6px; height: 6px; top: 7px; right: 7px; border-radius: 50%; background: #e88656; border: 1px solid #fff; }
+    .content { width: min(1180px, 100%); padding: 32px 4.2% 60px; margin: 0 auto; }
+    .welcome-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 0 0 23px; }
+    .eyebrow { margin: 0 0 8px; color: #768476; font-size: 10px; font-weight: 700; letter-spacing: 1.35px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 0; font: 700 clamp(24px, 3vw, 31px) "Manrope", sans-serif; letter-spacing: -1.3px; }
+    .subhead { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .date-pill { padding: 9px 13px; color: #657064; background: #fff; border: 1px solid var(--line); border-radius: 9px; font-size: 10px; }
+
+    .hero {
+      min-height: 203px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 29px 34px;
+      margin-bottom: 19px;
+      color: white;
+      background: #244d3e;
+      border-radius: 17px;
+      box-shadow: 0 12px 30px rgba(36,77,62,.12);
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 285px;
+      height: 285px;
+      top: -132px;
+      right: 15%;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 57px rgba(255,255,255,.03), 0 0 0 86px rgba(255,255,255,.025);
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 490px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; margin-bottom: 12px; color: #e3f1d8; background: rgba(255,255,255,.1); border-radius: 20px; font-size: 9px; font-weight: 600; }
+    .hero-tag i { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+    .hero h2 { max-width: 430px; margin: 0 0 9px; font: 700 clamp(20px, 2.8vw, 27px) "Manrope", sans-serif; letter-spacing: -.9px; }
+    .hero p { margin: 0 0 18px; color: #c1d1c3; font-size: 11px; }
+    .hero-button { padding: 10px 15px; color: #233b2c; background: var(--lime); border: 0; border-radius: 8px; font-size: 10px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+    .hero-button:hover { transform: translateY(-2px); background: #e9ff87; }
+    .hero-art { z-index: 1; width: 150px; height: 145px; position: relative; display: grid; place-items: center; margin-right: 28px; }
+    .orbit { width: 117px; height: 117px; display: grid; place-items: center; border: 1px solid rgba(226,241,216,.36); border-radius: 50%; transform: rotate(-20deg); }
+    .orbit:before, .orbit:after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+    .orbit:before { top: 10px; right: 18px; }
+    .orbit:after { bottom: 14px; left: 15px; width: 5px; height: 5px; background: #f2a56a; }
+    .orbit-inner { width: 82px; height: 82px; display: grid; place-items: center; color: var(--lime); border: 1px dashed rgba(226,241,216,.34); border-radius: 50%; font: 700 26px "Manrope", sans-serif; transform: rotate(20deg); }
+    .floating-note { position: absolute; padding: 8px 10px; color: #335342; background: #f8f9f2; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.14); font: 700 9px "DM Sans", sans-serif; transform: rotate(6deg); }
+    .floating-note.top { top: 7px; right: -7px; }
+    .floating-note.bottom { bottom: 7px; left: -10px; color: #b47745; transform: rotate(-7deg); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 25px; }
+    .stat-card { min-height: 92px; display: flex; align-items: center; gap: 12px; padding: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .stat-icon { width: 35px; height: 35px; display: grid; place-items: center; flex: 0 0 auto; color: #52745a; background: #eef4e9; border-radius: 10px; font-size: 15px; }
+    .stat-icon.gold { color: #b47b3e; background: #faf1e3; }
+    .stat-icon.blue { color: #5b7490; background: #edf2f7; }
+    .stat-icon.pink { color: #a56c71; background: #f8eeee; }
+    .stat-label { color: #8a938a; font-size: 9px; }
+    .stat-value { margin-top: 5px; font: 700 19px "Manrope", sans-serif; letter-spacing: -.5px; }
+    .stat-change { margin-left: 4px; color: #609469; font: 600 9px "DM Sans", sans-serif; letter-spacing: 0; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: center; margin: 0 0 13px; }
+    .section-heading h2 { margin: 0; font: 700 16px "Manrope", sans-serif; letter-spacing: -.35px; }
+    .text-button { padding: 4px 0; color: #63816b; background: transparent; border: 0; font-size: 10px; font-weight: 700; }
+    .text-button:hover { color: var(--green); }
+    .exam-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 25px; }
+    .exam-card { position: relative; overflow: hidden; padding: 16px 17px; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: transform .18s ease, box-shadow .18s ease; }
+    .exam-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .exam-card:after { content: ""; position: absolute; right: -21px; bottom: -33px; width: 90px; height: 90px; border: 1px solid #eff1eb; border-radius: 50%; box-shadow: 0 0 0 13px #fafbf9; }
+    .exam-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .exam-symbol { width: 31px; height: 31px; display: grid; place-items: center; color: #476e53; background: #eff5ed; border-radius: 9px; font: 700 12px "Manrope", sans-serif; }
+    .exam-card:nth-child(2) .exam-symbol { color: #a16f3e; background: #fbf2e6; }
+    .exam-card:nth-child(3) .exam-symbol { color: #5b6d8e; background: #edf1f8; }
+    .exam-status { color: #899289; font-size: 9px; }
+    .exam-card h3 { margin: 0 0 5px; font: 700 13px "Manrope", sans-serif; }
+    .exam-card p { position: relative; z-index: 1; margin: 0 0 12px; color: #899189; font-size: 9px; }
+    .exam-meta { position: relative; z-index: 1; display: flex; gap: 13px; color: #6c776d; font-size: 9px; }
+    .exam-meta b { color: #35473a; }
+
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(230px, .8fr); gap: 14px; }
+    .panel { min-width: 0; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 13px; }
+    .panel .section-heading { margin-bottom: 14px; }
+    .panel-title { margin: 0; font: 700 14px "Manrope", sans-serif; }
+    .flashcard-preview { min-height: 144px; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 18px; background: #f5f7f1; border-radius: 11px; }
+    .flashcard-info { max-width: 320px; }
+    .tiny-label { color: #779078; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .flashcard-info h3 { margin: 8px 0 5px; font: 700 15px "Manrope", sans-serif; }
+    .flashcard-info p { margin: 0; color: #7b857b; font-size: 10px; line-height: 1.5; }
+    .mini-card { width: 111px; height: 104px; flex: 0 0 auto; display: grid; place-items: center; color: #ddefce; background: var(--green); border: 5px solid #e6eee3; border-radius: 12px; font: 700 22px "Manrope", sans-serif; transform: rotate(4deg); }
+    .mini-card span { display: block; color: #ddefce; font-size: 8px; font-weight: 500; text-align: center; }
+    .continue-row { display: flex; justify-content: space-between; align-items: center; margin-top: 13px; color: #8a938a; font-size: 9px; }
+    .continue-row button { padding: 8px 11px; color: #fff; background: var(--green); border: 0; border-radius: 7px; font-size: 9px; font-weight: 700; }
+    .continue-row button:hover { background: #37644f; }
+    .progress-track { height: 5px; overflow: hidden; margin-top: 12px; background: #e8ede4; border-radius: 5px; }
+    .progress-fill { width: 38%; height: 100%; background: #759b70; border-radius: inherit; }
+    .activity-list { display: grid; gap: 13px; }
+    .activity-item { display: flex; align-items: center; gap: 10px; }
+    .activity-mark { width: 29px; height: 29px; display: grid; place-items: center; color: #5f8065; background: #eff4eb; border-radius: 9px; font-size: 12px; }
+    .activity-item:nth-child(2) .activity-mark { color: #a16e45; background: #fbf1e8; }
+    .activity-item:nth-child(3) .activity-mark { color: #697c9c; background: #eef1f7; }
+    .activity-name { font-size: 10px; font-weight: 700; }
+    .activity-meta { margin-top: 3px; color: #929a91; font-size: 9px; }
+    .activity-score { margin-left: auto; color: #536e56; font-size: 10px; font-weight: 700; }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .page-intro { margin-bottom: 21px; }
+    .page-intro h1 { margin-bottom: 8px; }
+    .tool-panel { padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip { padding: 7px 11px; color: #727d73; background: #fff; border: 1px solid #e8ece5; border-radius: 20px; font-size: 9px; font-weight: 600; }
+    .filter-chip.selected { color: #fff; background: var(--green); border-color: var(--green); }
+    .select { padding: 8px 25px 8px 10px; color: #596459; background: #fff; border: 1px solid #e8ece5; border-radius: 8px; font-size: 10px; }
+    .flashcard-stage { min-height: 310px; display: grid; place-items: center; padding: 20px; background: #f7f8f5; border-radius: 12px; }
+    .study-card { width: min(520px, 100%); min-height: 260px; position: relative; display: flex; flex-direction: column; justify-content: center; padding: 34px; background: #fff; border: 1px solid #edf0e9; border-radius: 15px; box-shadow: 0 9px 30px rgba(34,51,39,.06); text-align: center; }
+    .study-card .tiny-label { margin-bottom: 17px; }
+    .study-card h2 { margin: 0 auto 20px; max-width: 430px; font: 700 20px/1.45 "Manrope", sans-serif; letter-spacing: -.5px; }
+    .answer { display: none; max-width: 430px; margin: 0 auto; color: #607360; font-size: 13px; line-height: 1.7; }
+    .study-card.show-answer .answer { display: block; }
+    .study-card.show-answer h2 { margin-bottom: 11px; font-size: 15px; color: #8a938a; }
+    .card-count { margin-top: 16px; color: #969e95; font-size: 9px; }
+    .study-controls { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 17px; }
+    .control-button { min-width: 90px; padding: 10px 14px; color: #566357; background: #fff; border: 1px solid #e7ebe4; border-radius: 8px; font-size: 10px; font-weight: 700; }
+    .control-button.primary { color: #fff; background: var(--green); border-color: var(--green); }
+    .control-button:hover { border-color: #b5c5b2; }
+    .control-button.primary:hover { background: #37644f; }
+    .study-note { margin: 13px 0 0; color: #929a91; text-align: center; font-size: 9px; }
+
+    .pyq-list { display: grid; gap: 11px; }
+    .question-card { padding: 17px; border: 1px solid #ebeee8; border-radius: 11px; }
+    .question-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .question-tags { display: flex; align-items: center; gap: 6px; }
+    .tag { padding: 5px 8px; color: #607762; background: #eff4ed; border-radius: 5px; font-size: 8px; font-weight: 700; }
+    .tag.subject { color: #8c714e; background: #faf3e9; }
+    .question-number { color: #a0a69e; font-size: 9px; }
+    .question-text { margin: 0 0 13px; font-size: 12px; font-weight: 600; line-height: 1.65; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .option { width: 100%; padding: 9px 10px; color: #657066; background: #fff; border: 1px solid #e9ece7; border-radius: 7px; text-align: left; font-size: 10px; transition: .15s ease; }
+    .option:hover:not(:disabled) { border-color: #aec3a9; background: #fafcf9; }
+    .option.correct { color: #376347; background: #edf6ec; border-color: #9fc39b; }
+    .option.incorrect { color: #9c5550; background: #fbefed; border-color: #e4aaa4; }
+    .option:disabled { cursor: default; }
+    .explanation { display: none; margin: 11px 0 0; padding: 10px 11px; color: #5c705e; background: #f4f7f1; border-radius: 7px; font-size: 10px; line-height: 1.6; }
+    .explanation.visible { display: block; }
+    .empty-state { padding: 35px 15px; color: #899189; text-align: center; font-size: 12px; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 10; padding: 11px 15px; color: white; background: #263e31; border-radius: 9px; box-shadow: var(--shadow); font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .skip-link { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 10px 13px; color: #fff; background: #30234f; border-radius: 7px; transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); }
+    .srs-controls { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .study-card.show-answer ~ .srs-controls { display: flex; }
+    .srs-button { min-width: 86px; padding: 9px 11px; color: #514274; background: #f7f3ff; border: 1px solid #dfd5f3; border-radius: 8px; font-size: 10px; font-weight: 700; }
+    .srs-button:hover { border-color: #9d86ca; }
+    .srs-button[data-rating="again"] { color: #9c5550; background: #fbefed; border-color: #e4aaa4; }
+    .srs-button[data-rating="easy"] { color: #376347; background: #edf6ec; border-color: #9fc39b; }
+    .due-badge { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 5px 8px; color: #6547b4; background: #f0eaff; border-radius: 20px; font-size: 9px; font-weight: 700; }
+    .progress-panel-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, .65fr); gap: 14px; margin-top: 14px; }
+    .study-chart { height: 178px; display: flex; align-items: flex-end; gap: 10px; padding: 18px 10px 32px; position: relative; border-bottom: 1px solid var(--line); }
+    .chart-day { height: 100%; flex: 1; display: flex; align-items: flex-end; position: relative; }
+    .chart-bar { width: 100%; min-height: 4px; background: linear-gradient(180deg, #9876e8, #d46fb0); border-radius: 7px 7px 2px 2px; }
+    .chart-label { position: absolute; bottom: -22px; left: 50%; color: var(--muted); font-size: 9px; transform: translateX(-50%); }
+    .weak-topic-list { display: grid; gap: 10px; }
+    .weak-topic { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; background: #f8f5ff; border-radius: 9px; }
+    .weak-topic-name { font-size: 10px; font-weight: 700; }
+    .weak-topic-meta { margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .weak-topic button { flex: 0 0 auto; padding: 7px 9px; color: #fff; background: #30234f; border: 0; border-radius: 7px; font-size: 9px; font-weight: 700; }
+    .question-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .question-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fact-tag { padding: 5px 7px; color: #777084; background: #f7f5fa; border-radius: 5px; font-size: 8px; }
+    .question-action-row { display: flex; gap: 6px; }
+    .question-action { padding: 6px 8px; color: #67577f; background: #fff; border: 1px solid #e7e1f1; border-radius: 6px; font-size: 9px; }
+    .question-action.active { color: #fff; background: #624c8b; border-color: #624c8b; }
+    .plan-panel { margin-bottom: 25px; }
+    .plan-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; align-items: center; }
+    .plan-copy h3 { margin: 0 0 5px; font: 700 13px "Manrope", sans-serif; }
+    .plan-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .goal-progress { grid-column: 1 / -1; }
+    .goal-progress .continue-row { margin-top: 7px; }
+    .goal-progress .progress-track { margin-top: 0; }
+    .plan-actions { display: flex; gap: 8px; }
+    .plan-actions button, .quiz-launch button { padding: 9px 12px; color: #fff; background: #30234f; border: 0; border-radius: 8px 8px 8px 3px; font-size: 10px; font-weight: 700; }
+    .plan-actions button.secondary { color: #514274; background: #f2eff8; }
+    .quiz-launch { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; padding: 15px; }
+    .quiz-launch h2 { margin: 0 0 4px; font: 700 13px "Manrope", sans-serif; }
+    .quiz-launch p { margin: 0; color: var(--muted); font-size: 10px; }
+    .quiz-session { margin-bottom: 14px; padding: 17px; background: #f8f5ff; border: 1px solid #eee7fb; border-radius: 12px; }
+    .quiz-session[hidden] { display: none; }
+    .quiz-meta { display: flex; justify-content: space-between; color: #7763a4; font-size: 9px; font-weight: 700; }
+    .quiz-question { margin: 13px 0; font: 700 14px/1.6 "Manrope", sans-serif; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-feedback { min-height: 20px; margin: 10px 0 0; color: #5a7059; font-size: 10px; line-height: 1.6; }
+    .quiz-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 11px; }
+    .quiz-actions button { padding: 8px 11px; color: #514274; background: #fff; border: 1px solid #e7e1f1; border-radius: 7px; font-size: 10px; font-weight: 700; }
+    .quiz-actions button.primary { color: #fff; background: #30234f; border-color: #30234f; }
+    .activity-empty { color: var(--muted); font-size: 10px; }
+    .settings-dialog { width: min(430px, calc(100% - 28px)); padding: 0; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 22px 70px rgba(35,26,54,.25); }
+    .settings-dialog::backdrop { background: rgba(31,24,44,.42); backdrop-filter: blur(3px); }
+    .settings-form { padding: 22px; }
+    .settings-form h2 { margin: 0 0 7px; font: 700 19px "Manrope", sans-serif; }
+    .settings-form > p { margin: 0 0 19px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .settings-field { display: grid; gap: 7px; margin-bottom: 15px; color: #514e5d; font-size: 10px; font-weight: 700; }
+    .settings-field input[type="number"], .settings-field input[type="time"] { width: 100%; padding: 10px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    .settings-check { display: flex; align-items: flex-start; gap: 8px; color: #514e5d; font-size: 10px; line-height: 1.55; }
+    .settings-check input { margin: 1px 0 0; accent-color: #7153aa; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .dialog-actions button { padding: 9px 12px; color: #514274; background: #f2eff8; border: 0; border-radius: 7px; font-size: 10px; font-weight: 700; }
+    .dialog-actions button[type="submit"] { color: #fff; background: #30234f; }
+    .search-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+    @media (max-width: 1000px) {
+      .sidebar { width: 205px; }
+      .main { margin-left: 205px; }
+      .content { padding-right: 3%; padding-left: 3%; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 740px) {
+      .sidebar { width: 100%; height: calc(62px + env(safe-area-inset-bottom)); position: fixed; inset: auto 0 0; flex-direction: row; align-items: center; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); border-right: 0; }
+      .brand, .nav-label, .sidebar-bottom { display: none; }
+      .nav { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+      .nav-button { min-height: 48px; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; font-size: 9px; }
+      .nav-text { display: block; }
+      .nav-count { display: none; }
+      .nav-icon { width: auto; font-size: 16px; line-height: 1.1; }
+      .main { margin-left: 0; }
+      .topbar { height: 62px; padding: 0 16px; }
+      .breadcrumb { display: none; }
+      .top-actions { width: 100%; justify-content: flex-end; gap: 10px; }
+      .search { width: min(220px, 50vw); }
+      .content { padding: 25px 17px calc(82px + env(safe-area-inset-bottom)); }
+      .welcome-row { align-items: flex-start; }
+      .date-pill { display: none; }
+      .hero { min-height: 190px; padding: 23px; }
+      .hero-art { width: 100px; margin-right: 0; transform: scale(.82); }
+      .exam-grid { grid-template-columns: 1fr; }
+      .exam-card { padding: 14px 16px; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .plan-grid { grid-template-columns: 1fr; }
+      .plan-actions, .goal-progress { grid-column: 1; }
+      .progress-panel-grid { grid-template-columns: 1fr; }
+      .toolbar { width: 100%; }
+      .filter-row { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .filter-chip { flex: 0 0 auto; }
+      .select { width: 100%; }
+      .srs-button { min-width: 72px; }
+      .question-actions { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 470px) {
+      .hero { padding: 21px 17px; }
+      .hero-art { display: none; }
+      .hero h2 { max-width: 100%; }
+      .stats { gap: 8px; }
+      .stat-card { min-height: 78px; gap: 8px; padding: 10px; }
+      .stat-icon { width: 29px; height: 29px; }
+      .stat-value { font-size: 16px; }
+      .stat-label { font-size: 8px; }
+      .flashcard-preview { padding: 14px; }
+      .mini-card { width: 82px; height: 90px; }
+      .study-card { padding: 24px 18px; }
+      .study-card h2 { font-size: 17px; }
+      .study-controls { gap: 6px; }
+      .control-button { min-width: 0; padding: 9px 10px; }
+      .options { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .quiz-launch { align-items: flex-start; flex-direction: column; }
+    }
+    .sidebar { background: rgba(255,255,255,.94); }
+    .brand-mark { background: #29213f; color: var(--lime); border-radius: 12px 12px 12px 4px; transform: rotate(-4deg); }
+    .nav-button.active { color: #342266; background: #f0eaff; }
+    .nav-button:hover { color: #342266; background: #f8f5ff; }
+    .streak-card { background: #fbf8ff; border-color: #eee7fb; }
+    .streak-days span.done { background: #8670cb; }
+    .topbar { background: rgba(255,255,255,.78); backdrop-filter: blur(14px); }
+    .welcome-row .eyebrow { color: #8b68c7; }
+    .welcome-row h1 { letter-spacing: -1.7px; }
+    .welcome-row h1 span { color: #ff9e68; }
+    .hero {
+      min-height: 230px;
+      color: #211a34;
+      background: linear-gradient(112deg, #dfff74 0%, #cfff68 54%, #eaff9f 100%);
+      border: 1px solid rgba(65,79,25,.08);
+      border-radius: 20px 20px 20px 5px;
+      box-shadow: 0 14px 28px rgba(138,171,62,.15);
+    }
+    .hero:after {
+      right: 9%;
+      border-color: rgba(44,44,27,.18);
+      box-shadow: 0 0 0 28px rgba(54,69,24,.045), 0 0 0 57px rgba(54,69,24,.035), 0 0 0 86px rgba(54,69,24,.025);
+    }
+    .hero-tag { color: #514b32; background: rgba(255,255,255,.46); }
+    .hero-tag i { background: #ff8b65; }
+    .hero h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -1.3px; }
+    .hero p { color: #615e49; }
+    .hero-button { color: #fff; background: #28213f; border-radius: 8px 8px 8px 3px; }
+    .hero-button:hover { color: #211a34; background: #fff; }
+    .orbit { border-color: rgba(37,32,52,.38); }
+    .orbit:before { background: #ff8b65; }
+    .orbit-inner { color: #7253bf; border-color: rgba(37,32,52,.34); }
+    .floating-note { box-shadow: 0 8px 18px rgba(58,47,81,.16); }
+    .floating-note.top { background: #fff; }
+    .floating-note.bottom { color: #39285f; background: #f4e9ff; }
+    .stat-card, .exam-card, .panel, .tool-panel { border-color: #eeebf2; box-shadow: 0 5px 18px rgba(58,47,81,.025); }
+    .stat-card { border-radius: 13px 13px 13px 5px; }
+    .stat-icon { color: #6b4da9; background: #f0eaff; }
+    .stat-icon.gold { color: #b26c35; background: #fff1e6; }
+    .stat-icon.blue { color: #576fb0; background: #eef1ff; }
+    .stat-icon.pink { color: #b04b7c; background: #ffedf5; }
+    .exam-card { border-radius: 13px 13px 13px 5px; }
+    .exam-symbol { color: #6b4da9; background: #f0eaff; }
+    .exam-card:nth-child(2) .exam-symbol { color: #b26c35; background: #fff1e6; }
+    .exam-card:nth-child(3) .exam-symbol { color: #576fb0; background: #eef1ff; }
+    .flashcard-preview { background: #f6f1ff; }
+    .mini-card { background: #31254f; border-color: #e9dcff; }
+    .continue-row button, .control-button.primary { background: #30234f; border-color: #30234f; }
+    .continue-row button:hover, .control-button.primary:hover { background: #6442a5; }
+    .filter-chip.selected { background: #30234f; border-color: #30234f; }
+    .flashcard-stage { background: #f7f3ff; }
+    .study-card { border-radius: 17px 17px 17px 6px; }
+    .question-card { border-radius: 12px 12px 12px 5px; }
+    .option.correct { color: #35633f; background: #eff8e8; border-color: #b3d697; }
+    .option.incorrect { color: #9c5550; background: #fff0ed; border-color: #e4aaa4; }
+    .account-link {
+      padding: 9px 12px;
+      color: #fff;
+      background: #30234f;
+      border: 0;
+      border-radius: 8px 8px 8px 3px;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .account-link:hover { background: #6442a5; }
+    @media (max-width: 740px) {
+      .hero { border-radius: 17px 17px 17px 5px; }
+      .top-actions { gap: 7px; }
+      .account-link { padding: 9px; font-size: 9px; }
+    }
+    .auth-screen[hidden] { display: none !important; }
+    .auth-screen {
+      min-height: 100vh;
+      grid-template-columns: minmax(370px, .95fr) minmax(420px, 1.05fr);
+      gap: 20px;
+      padding: 20px;
+      background: #f8f7fb;
+      color: #1b1927;
+    }
+    .auth-screen:not([hidden]) { display: grid; }
+    .auth-screen .brand-panel {
+      min-height: 650px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 5vw, 58px);
+      color: #fff;
+      background: #30234f;
+      border-radius: 24px 24px 24px 7px;
+    }
+    .auth-screen .brand-panel:before,
+    .auth-screen .brand-panel:after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(232,221,255,.16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .auth-screen .brand-panel:before {
+      width: 540px; height: 540px; right: -180px; top: 13%;
+      box-shadow: 0 0 0 34px rgba(232,221,255,.035), 0 0 0 68px rgba(232,221,255,.03);
+    }
+    .auth-screen .brand-panel:after {
+      width: 240px; height: 240px; right: 9%; top: 30%;
+      box-shadow: 0 0 0 25px rgba(232,221,255,.045);
+    }
+    .auth-screen .brand {
+      position: relative; z-index: 1; display: inline-flex; align-items: center;
+      gap: 11px; width: fit-content; margin: 0; color: #fff;
+      text-decoration: none; font: 800 22px "Manrope", sans-serif; letter-spacing: -1px;
+    }
+    .auth-screen .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: #30234f; background: #ddff78; border-radius: 13px 13px 13px 4px;
+      font-size: 18px; transform: rotate(-4deg);
+    }
+    .auth-screen .brand small { display: block; margin-top: -1px; color: #c7bedc; font: 600 9px "DM Sans", sans-serif; letter-spacing: 1.5px; }
+    .auth-screen .brand-message { z-index: 1; position: relative; max-width: 560px; margin: auto 0; padding: 50px 0; }
+    .auth-screen .auth-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; color: #ede6fc; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); border-radius: 30px; font-size: 10px; font-weight: 600; }
+    .auth-screen .auth-pill:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ddff78; box-shadow: 0 0 12px #ddff78; }
+    .auth-screen .brand-message h1 { max-width: 550px; margin: 20px 0 13px; color: #fff; font: 800 clamp(38px, 5.2vw, 67px)/1.02 "Manrope", sans-serif; letter-spacing: -3.8px; }
+    .auth-screen .brand-message h1 span { color: #ddff78; }
+    .auth-screen .brand-message p { max-width: 410px; margin: 0; color: #c9c0dc; font-size: 14px; line-height: 1.75; }
+    .auth-screen .formula-stack { z-index: 1; position: absolute; right: 11%; top: 36%; display: grid; gap: 10px; transform: rotate(7deg); }
+    .auth-screen .formula { min-width: 115px; padding: 11px 15px; color: #352651; background: #f9f5ff; border-radius: 11px 11px 11px 4px; box-shadow: 0 12px 25px rgba(0,0,0,.15); font: 800 17px "Manrope", sans-serif; text-align: center; }
+    .auth-screen .formula:nth-child(2) { margin-left: 24px; color: #6047a2; background: #ddff78; transform: rotate(-8deg); }
+    .auth-screen .formula:nth-child(3) { margin-left: -9px; color: #b05f4b; font-size: 14px; transform: rotate(4deg); }
+    .auth-screen .brand-footer { z-index: 1; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #c7bedc; font-size: 10px; }
+    .auth-screen .student-proof { display: flex; align-items: center; gap: 9px; }
+    .auth-screen .faces { display: flex; padding-left: 5px; }
+    .auth-screen .faces span { width: 25px; height: 25px; display: grid; place-items: center; margin-left: -5px; color: #30234f; background: #f7c8b4; border: 2px solid #30234f; border-radius: 50%; font-size: 8px; font-weight: 700; }
+    .auth-screen .faces span:nth-child(2) { background: #e7d6ff; }
+    .auth-screen .faces span:nth-child(3) { background: #d9f480; }
+    .auth-screen .login-side { display: grid; place-items: center; padding: clamp(16px, 4vw, 55px); }
+    .auth-screen .login-wrap { width: min(410px, 100%); }
+    .auth-screen .login-wrap .eyebrow { margin: 0 0 9px; color: #8b68c7; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .auth-screen .login-wrap h2 { margin: 0; color: #1b1927; font: 800 clamp(27px, 3vw, 34px) "Manrope", sans-serif; letter-spacing: -1.4px; }
+    .auth-screen .intro { margin: 8px 0 27px; color: #817e8e; font-size: 12px; line-height: 1.6; }
+    .auth-screen .field { margin-bottom: 15px; }
+    .auth-screen .field label { display: block; margin-bottom: 7px; color: #514e5d; font-size: 10px; font-weight: 700; }
+    .auth-screen .field input { width: 100%; height: 44px; padding: 0 13px; color: #1b1927; background: #fff; border: 1px solid #e7e4ed; border-radius: 9px; outline: 0; font-size: 11px; transition: border .15s ease, box-shadow .15s ease; }
+    .auth-screen .field input::placeholder { color: #b1aeb8; }
+    .auth-screen .field input:focus { border-color: #9c80d2; box-shadow: 0 0 0 3px rgba(156,128,210,.12); }
+    .auth-screen .password-wrap { position: relative; }
+    .auth-screen .password-wrap input { padding-right: 64px; }
+    .auth-screen .show-password { position: absolute; top: 0; right: 4px; height: 44px; padding: 0 10px; color: #7b62ad; background: transparent; border: 0; font-size: 9px; font-weight: 700; }
+    .auth-screen .field-options { display: flex; align-items: center; justify-content: space-between; margin: 3px 0 18px; font-size: 10px; }
+    .auth-screen .quiet-link { color: #7559ae; font-weight: 700; text-decoration: none; }
+    .auth-screen .quiet-link:hover { text-decoration: underline; }
+    .auth-screen .submit-button { width: 100%; min-height: 45px; color: #fff; background: #30234f; border: 0; border-radius: 9px 9px 9px 4px; font-size: 11px; font-weight: 700; box-shadow: 0 8px 18px rgba(48,35,79,.17); transition: .18s ease; }
+    .auth-screen .submit-button:hover { background: #50387f; transform: translateY(-1px); }
+    .auth-screen .notice { min-height: 17px; margin: 11px 0 0; color: #9e5149; font-size: 10px; line-height: 1.5; }
+    .auth-screen .signup { margin: 21px 0 0; color: #797684; text-align: center; font-size: 10px; }
+    .auth-screen .demo-note { padding: 10px 11px; margin-top: 14px; color: #777284; background: #f1edfa; border-radius: 8px; font-size: 9px; line-height: 1.55; }
+    @media (max-width: 1100px) {
+      .auth-screen .formula-stack { display: none; }
+    }
+    @media (max-width: 850px) {
+      .auth-screen { grid-template-columns: minmax(280px, .8fr) minmax(360px, 1.2fr); padding: 12px; gap: 12px; }
+      .auth-screen .brand-panel { min-height: 600px; padding: 30px; }
+      .auth-screen .brand-message h1 { font-size: 48px; letter-spacing: -2.7px; }
+      .auth-screen .login-side { padding: 24px; }
+    }
+    @media (max-width: 650px) {
+      .auth-screen:not([hidden]) { display: block; padding: 0; }
+      .auth-screen .brand-panel { min-height: 220px; padding: 22px 23px; border-radius: 0 0 22px 6px; }
+      .auth-screen .brand-message { padding: 25px 0 8px; }
+      .auth-screen .brand-message h1 { max-width: 410px; margin: 13px 0 7px; font-size: clamp(32px, 9vw, 46px); letter-spacing: -2.5px; }
+      .auth-screen .brand-message p { max-width: 390px; font-size: 11px; }
+      .auth-screen .brand-footer, .auth-screen .formula-stack { display: none; }
+      .auth-screen .auth-pill { padding: 6px 9px; font-size: 8px; }
+      .auth-screen .login-side { padding: 32px 23px 40px; }
+      .auth-screen .login-wrap { max-width: 420px; }
+      .auth-screen .intro { margin-bottom: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    body { background: radial-gradient(ellipse at 92% 2%, rgba(220,205,255,.48), transparent 29%), radial-gradient(ellipse at 5% 62%, rgba(255,222,197,.25), transparent 30%), var(--canvas); }
+    .hero {
+      color: #fff;
+      background: linear-gradient(115deg, #6248c8 0%, #8852c9 52%, #c455a3 100%);
+      border: 1px solid rgba(91,61,169,.16);
+      box-shadow: 0 16px 34px rgba(100,72,185,.22);
+    }
+    .hero:after {
+      border-color: rgba(255,255,255,.27);
+      box-shadow: 0 0 0 28px rgba(255,255,255,.08), 0 0 0 57px rgba(255,255,255,.055), 0 0 0 86px rgba(255,255,255,.035);
+    }
+    .hero-tag { color: #fff; background: rgba(255,255,255,.16); }
+    .hero-tag i { background: #dfff74; }
+    .hero p { color: #f0eaff; }
+    .hero-button { color: #292047; background: #dfff74; }
+    .hero-button:hover { color: #292047; background: #efffae; }
+    .orbit { border-color: rgba(255,255,255,.58); }
+    .orbit-inner { color: #fff; border-color: rgba(255,255,255,.48); }
+    .orbit:before { background: #dfff74; }
+    .orbit:after { background: #ffb67f; }
+    .floating-note.top { color: #54379f; }
+    .floating-note.bottom { color: #7b3f79; background: #ffe5f2; }
+    .stat-card:nth-child(1) { background: linear-gradient(135deg, #fff 15%, #f4efff); border-color: #e6ddfb; }
+    .stat-card:nth-child(2) { background: linear-gradient(135deg, #fff 15%, #fff2e8); border-color: #f5e2d3; }
+    .stat-card:nth-child(3) { background: linear-gradient(135deg, #fff 15%, #edf4ff); border-color: #dce6fa; }
+    .stat-card:nth-child(4) { background: linear-gradient(135deg, #fff 15%, #fff0f6); border-color: #f3ddeb; }
+    .exam-card { border-color: #e9e3f1; }
+    .exam-card:before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #9876e8; }
+    .exam-card:nth-child(2):before { background: #ffac70; }
+    .exam-card:nth-child(3):before { background: #6aabda; }
+    .exam-card:nth-child(1) { background: linear-gradient(145deg, #fff 20%, #f7f2ff); }
+    .exam-card:nth-child(2) { background: linear-gradient(145deg, #fff 20%, #fff5ec); }
+    .exam-card:nth-child(3) { background: linear-gradient(145deg, #fff 20%, #eff7ff); }
+    .exam-card:nth-child(1) h3 { color: #6547b4; }
+    .exam-card:nth-child(2) h3 { color: #bd7040; }
+    .exam-card:nth-child(3) h3 { color: #477ea9; }
+    .flashcard-preview { background: linear-gradient(120deg, #f5efff, #fff0f5); }
+    .progress-fill { background: linear-gradient(90deg, #8a69dc, #d46fb0); }
+    .activity-mark { color: #674bb4; background: #f0eaff; }
+    .activity-item:nth-child(2) .activity-mark { color: #b46b37; background: #fff0e3; }
+    .activity-item:nth-child(3) .activity-mark { color: #547cad; background: #eaf2ff; }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f0edf7;
+      --muted: #aaa4b8;
+      --line: #393448;
+      --paper: #211f2b;
+      --canvas: #17151f;
+      --green: #624c8b;
+      --green-soft: #302a40;
+      --lime: #d8ff5f;
+      --shadow: 0 14px 36px rgba(0,0,0,.28);
+    }
+    html[data-theme="dark"] body {
+      color: var(--ink);
+      background: radial-gradient(ellipse at 92% 2%, rgba(91,66,139,.21), transparent 30%), radial-gradient(ellipse at 5% 62%, rgba(139,80,78,.11), transparent 30%), var(--canvas);
+    }
+    html[data-theme="dark"] .sidebar,
+    html[data-theme="dark"] .panel,
+    html[data-theme="dark"] .tool-panel,
+    html[data-theme="dark"] .stat-card,
+    html[data-theme="dark"] .exam-card,
+    html[data-theme="dark"] .study-card,
+    html[data-theme="dark"] .date-pill,
+    html[data-theme="dark"] .icon-button,
+    html[data-theme="dark"] .filter-chip:not(.selected),
+    html[data-theme="dark"] .select,
+    html[data-theme="dark"] .control-button,
+    html[data-theme="dark"] .option,
+    html[data-theme="dark"] .quiz-actions button,
+    html[data-theme="dark"] .settings-dialog,
+    html[data-theme="dark"] .settings-field input,
+    html[data-theme="dark"] .auth-screen .field input,
+    html[data-theme="dark"] .auth-screen .social-button {
+      color: var(--ink);
+      background-color: var(--paper);
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .topbar {
+      background: rgba(33,31,43,.88);
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .streak-card,
+    html[data-theme="dark"] .flashcard-preview,
+    html[data-theme="dark"] .flashcard-stage,
+    html[data-theme="dark"] .quiz-session,
+    html[data-theme="dark"] .auth-screen,
+    html[data-theme="dark"] .auth-screen .demo-note {
+      color: var(--ink);
+      background: #211f2b;
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .nav-button { color: #b8b2c4; }
+    html[data-theme="dark"] .nav-button:hover,
+    html[data-theme="dark"] .nav-button.active { color: #eee8ff; background: #302a40; }
+    html[data-theme="dark"] .nav-count { color: #d5cbee; background: #393448; }
+    html[data-theme="dark"] .streak-days span { color: #c0bacb; background: #393448; }
+    html[data-theme="dark"] .streak-days span.done { color: #fff; background: #725cae; }
+    html[data-theme="dark"] .profile { border-color: var(--line); }
+    html[data-theme="dark"] .profile-caption,
+    html[data-theme="dark"] .breadcrumb,
+    html[data-theme="dark"] .subhead,
+    html[data-theme="dark"] .exam-status,
+    html[data-theme="dark"] .exam-card p,
+    html[data-theme="dark"] .flashcard-info p,
+    html[data-theme="dark"] .activity-meta,
+    html[data-theme="dark"] .continue-row,
+    html[data-theme="dark"] .stat-label,
+    html[data-theme="dark"] .card-count,
+    html[data-theme="dark"] .question-number,
+    html[data-theme="dark"] .study-note,
+    html[data-theme="dark"] .auth-screen .intro,
+    html[data-theme="dark"] .auth-screen .signup,
+    html[data-theme="dark"] .settings-form > p { color: #aaa4b8; }
+    html[data-theme="dark"] .eyebrow,
+    html[data-theme="dark"] .welcome-row .eyebrow,
+    html[data-theme="dark"] .tiny-label { color: #c5b5f1; }
+    html[data-theme="dark"] .search {
+      color: var(--ink);
+      background: #211f2b;
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .search::placeholder,
+    html[data-theme="dark"] .auth-screen .field input::placeholder { color: #888296; }
+    html[data-theme="dark"] .search-wrap:before { color: #aaa4b8; }
+    html[data-theme="dark"] .icon-button { color: #e4ddf5; }
+    html[data-theme="dark"] .stat-card:nth-child(1),
+    html[data-theme="dark"] .stat-card:nth-child(2),
+    html[data-theme="dark"] .stat-card:nth-child(3),
+    html[data-theme="dark"] .stat-card:nth-child(4),
+    html[data-theme="dark"] .exam-card:nth-child(1),
+    html[data-theme="dark"] .exam-card:nth-child(2),
+    html[data-theme="dark"] .exam-card:nth-child(3) {
+      color: var(--ink);
+      background: #211f2b;
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .exam-card:nth-child(1) h3,
+    html[data-theme="dark"] .exam-card:nth-child(2) h3,
+    html[data-theme="dark"] .exam-card:nth-child(3) h3 { color: #e3d7ff; }
+    html[data-theme="dark"] .exam-card:after { border-color: #393448; box-shadow: 0 0 0 13px #252330; }
+    html[data-theme="dark"] .exam-meta { color: #b8b2c4; }
+    html[data-theme="dark"] .exam-meta b,
+    html[data-theme="dark"] .activity-score { color: #d9caff; }
+    html[data-theme="dark"] .stat-icon,
+    html[data-theme="dark"] .stat-icon.gold,
+    html[data-theme="dark"] .stat-icon.blue,
+    html[data-theme="dark"] .stat-icon.pink,
+    html[data-theme="dark"] .exam-symbol,
+    html[data-theme="dark"] .exam-card:nth-child(2) .exam-symbol,
+    html[data-theme="dark"] .exam-card:nth-child(3) .exam-symbol,
+    html[data-theme="dark"] .activity-mark,
+    html[data-theme="dark"] .activity-item:nth-child(2) .activity-mark,
+    html[data-theme="dark"] .activity-item:nth-child(3) .activity-mark {
+      color: #d6c7ff;
+      background: #393448;
+    }
+    html[data-theme="dark"] .flashcard-preview { background: #292437; }
+    html[data-theme="dark"] .mini-card { border-color: #51456c; }
+    html[data-theme="dark"] .progress-track { background: #393448; }
+    html[data-theme="dark"] .progress-fill { background: linear-gradient(90deg, #a88cf1, #e483c0); }
+    html[data-theme="dark"] .filter-chip:not(.selected) { color: #d2ccdf; }
+    html[data-theme="dark"] .select option { color: var(--ink); background: var(--paper); }
+    html[data-theme="dark"] .study-card { box-shadow: 0 9px 30px rgba(0,0,0,.2); }
+    html[data-theme="dark"] .study-card.show-answer h2 { color: #aaa4b8; }
+    html[data-theme="dark"] .answer,
+    html[data-theme="dark"] .quiz-feedback { color: #c7d9b6; }
+    html[data-theme="dark"] .question-card { border-color: var(--line); }
+    html[data-theme="dark"] .tag { color: #d8cdf7; background: #393448; }
+    html[data-theme="dark"] .tag.subject { color: #f2c99e; background: #44352d; }
+    html[data-theme="dark"] .option:hover:not(:disabled) { background: #302a40; border-color: #756394; }
+    html[data-theme="dark"] .option.correct { color: #d4f2bf; background: #293a2d; border-color: #64845d; }
+    html[data-theme="dark"] .option.incorrect { color: #ffc0b8; background: #422b31; border-color: #97615e; }
+    html[data-theme="dark"] .explanation { color: #d4e3ce; background: #29352b; }
+    html[data-theme="dark"] .quiz-meta { color: #c5b5f1; }
+    html[data-theme="dark"] .plan-actions button.secondary,
+    html[data-theme="dark"] .dialog-actions button { color: #e3d7ff; background: #393448; }
+    html[data-theme="dark"] .settings-field,
+    html[data-theme="dark"] .settings-check { color: #ded9e8; }
+    html[data-theme="dark"] .srs-button,
+    html[data-theme="dark"] .question-action,
+    html[data-theme="dark"] .fact-tag,
+    html[data-theme="dark"] .weak-topic { color: #e3d7ff; background: #393448; border-color: #51456c; }
+    html[data-theme="dark"] .due-badge { color: #d6c7ff; background: #393448; }
+    html[data-theme="dark"] .auth-screen .brand-panel { background: #211833; border-color: #392b52; }
+    html[data-theme="dark"] .auth-screen .login-wrap h2 { color: #f0edf7; }
+    html[data-theme="dark"] .auth-screen .field label { color: #d2ccdf; }
+    html[data-theme="dark"] .auth-screen .quiet-link { color: #c2a9f5; }
+    html[data-theme="dark"] .auth-screen .divider { color: #aaa4b8; }
+    html[data-theme="dark"] .auth-screen .divider:before,
+    html[data-theme="dark"] .auth-screen .divider:after { background: var(--line); }
+    html[data-theme="dark"] .auth-screen .show-password { color: #c2a9f5; }
+    html[data-theme="dark"] .auth-screen .demo-note { color: #c4bed0; }
+    html[data-theme="dark"] .settings-dialog { color: var(--ink); }
+    html[data-theme="dark"] .control-button.primary,
+    html[data-theme="dark"] .quiz-actions button.primary,
+    html[data-theme="dark"] .plan-actions button:not(.secondary),
+    html[data-theme="dark"] .dialog-actions button[type="submit"] { color: #fff; background: #624c8b; border-color: #624c8b; }
+    html[data-theme="dark"] .account-link { color: #fff; }
+    html[data-theme="dark"] .skip-link { color: #fff; background: #624c8b; }
+    body { font-size: 16px; }
+    #app .nav-label,
+    #app .eyebrow,
+    #app .tiny-label,
+    #app .stat-label,
+    #app .exam-status,
+    #app .question-number,
+    #app .card-count,
+    #app .study-note,
+    #app .activity-meta { font-size: 12px; }
+    #app .nav-button,
+    #app .breadcrumb,
+    #app .search,
+    #app .date-pill,
+    #app .hero-button,
+    #app .text-button,
+    #app .exam-card p,
+    #app .exam-meta,
+    #app .flashcard-info p,
+    #app .continue-row,
+    #app .activity-name,
+    #app .activity-score,
+    #app .filter-chip,
+    #app .select,
+    #app .option,
+    #app .control-button,
+    #app .plan-copy p,
+    #app .quiz-launch p,
+    #app .quiz-meta,
+    #app .quiz-feedback,
+    #app .quiz-actions button,
+    #app .activity-empty { font-size: 13px; }
+    #app .subhead,
+    #app .hero p,
+    #app .question-text,
+    #app .answer,
+    #app .explanation { font-size: 14px; }
+    #auth-screen .intro,
+    #auth-screen .field label,
+    #auth-screen .field input,
+    #auth-screen .social-button,
+    #auth-screen .field-options,
+    #auth-screen .submit-button,
+    #auth-screen .notice,
+    #auth-screen .signup,
+    #auth-screen .demo-note { font-size: 13px; }
+    #auth-screen .login-wrap .eyebrow { font-size: 12px; }
+    .settings-form > p,
+    .settings-field,
+    .settings-check,
+    .dialog-actions button { font-size: 13px; }
+    @media (max-width: 740px) {
+      #app .nav-button { font-size: 11px; }
+    }
+    @media (max-width: 470px) {
+      #app .stat-label { font-size: 11px; }
+      #app .control-button { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .sidebar, .topbar, .panel, .tool-panel, .stat-card, .exam-card, .study-card, .search, .icon-button, .settings-dialog, .auth-screen {
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+      }
+    }
+
+    /* ThreeUI-inspired visual system: precise borders, technical labels, and restrained neon accents. */
+    :root {
+      --ink: #e8edf0;
+      --muted: #8c969e;
+      --line: #242b30;
+      --paper: #11171a;
+      --canvas: #090d10;
+      --green: #d9ff63;
+      --green-soft: #1a2111;
+      --lime: #d9ff63;
+      --orange: #ff9d67;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+    body {
+      background:
+        linear-gradient(rgba(157, 176, 186, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 176, 186, .025) 1px, transparent 1px),
+        var(--canvas) !important;
+      background-size: 44px 44px !important;
+      font-family: "DM Sans", Inter, sans-serif;
+    }
+    h1, h2, h3, .brand, .stat-value, .hero h2, .welcome-row h1 {
+      font-family: "Manrope", Inter, sans-serif;
+    }
+    .app { background: transparent; }
+    .sidebar {
+      width: 224px;
+      background: rgba(9, 13, 16, .96);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .brand {
+      margin: 0 4px 32px;
+      color: #f4f7f8;
+      font-family: "DM Sans", sans-serif;
+      letter-spacing: -1.2px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--lime);
+      color: #10150d;
+      border: 0;
+      border-radius: 7px;
+      box-shadow: 7px 7px 0 #26301b;
+      transform: none;
+    }
+    .brand small {
+      color: #737d82;
+      font-family: monospace;
+      letter-spacing: 1.1px;
+    }
+    .nav-label,
+    .eyebrow,
+    .tiny-label,
+    .hero-tag,
+    .stat-label,
+    .exam-status,
+    .question-number,
+    .card-count,
+    .study-note,
+    .activity-meta {
+      font-family: "DM Sans", monospace;
+      letter-spacing: 1.1px;
+    }
+    .nav-label { color: #697278; }
+    .nav-button {
+      min-height: 44px;
+      color: #929da2;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .nav-button:hover {
+      color: #e8edf0;
+      background: #11171a;
+      border-color: #242b30;
+    }
+    .nav-button.active {
+      color: #eaf7bc;
+      background: #171d12;
+      border-color: #303a21;
+    }
+    .nav-icon { color: #b2bdc1; }
+    .nav-count {
+      color: #adb9bd;
+      background: #1c2427;
+      border: 1px solid #293235;
+    }
+    .streak-card {
+      background: #10161a;
+      border: 1px solid #242b30;
+      border-radius: 10px;
+    }
+    .streak-days span { background: #1c2427; color: #9aa4a8; }
+    .streak-days span.done { background: var(--lime); color: #11150d; }
+    .profile { border-top-color: var(--line); }
+    .avatar {
+      background: #d9ff6318;
+      color: #dff79e;
+      border: 1px solid #39472a;
+    }
+
+    .main { margin-left: 224px; }
+    .topbar {
+      height: 68px;
+      background: rgba(9, 13, 16, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .breadcrumb { color: #7f898e; font-family: monospace; }
+    .search,
+    .icon-button,
+    .select,
+    .filter-chip,
+    .control-button,
+    .option,
+    .question-action {
+      background: #10161a;
+      border-color: #293136;
+      color: #bcc5c8;
+    }
+    .search { border-radius: 7px; }
+    .search:focus { border-color: #9bbd4a; box-shadow: 0 0 0 3px rgba(217,255,99,.08); }
+    .icon-button { border-radius: 7px; }
+    .account-link { color: #d9ff63; font-weight: 700; }
+
+    .content { width: min(1320px, 100%); padding: 34px 3.5% 64px; }
+    .welcome-row { margin-bottom: 18px; }
+    .welcome-row .eyebrow { color: #9aab86; }
+    h1 { letter-spacing: -2.2px; }
+    .welcome-row h1 span { color: #d9ff63; }
+    .subhead { color: #8c969e; }
+    .date-pill {
+      color: #9ea8ac;
+      background: #10161a;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-family: monospace;
+    }
+
+    .hero {
+      min-height: 248px;
+      color: #10140d;
+      background:
+        radial-gradient(circle at 82% 45%, rgba(217,255,99,.26) 0 2px, transparent 3px),
+        linear-gradient(112deg, #c7f06a 0%, #d9ff63 58%, #edf9a6 100%);
+      background-size: 18px 18px, auto;
+      border: 1px solid #d7f68a;
+      border-radius: 12px 12px 12px 3px;
+      box-shadow: 0 28px 70px rgba(167, 202, 71, .10);
+    }
+    .hero:after {
+      width: 310px;
+      height: 310px;
+      right: 7%;
+      top: -145px;
+      border-color: rgba(30,42,19,.20);
+      box-shadow:
+        0 0 0 34px rgba(39,52,22,.055),
+        0 0 0 68px rgba(39,52,22,.035),
+        0 0 0 102px rgba(39,52,22,.025);
+    }
+    .hero-tag {
+      color: #4e5c35;
+      background: rgba(255,255,255,.46);
+      border: 1px solid rgba(61,72,39,.12);
+    }
+    .hero-tag i { background: #11170c; }
+    .hero h2 { max-width: 520px; letter-spacing: -2px; }
+    .hero p { max-width: 520px; color: #596247; }
+    .hero-button {
+      color: #edf5e1;
+      background: #10150d;
+      border: 1px solid #10150d;
+      border-radius: 7px 7px 7px 2px;
+    }
+    .hero-button:hover { color: #10150d; background: #fff; }
+    .orbit { border-color: rgba(30,42,19,.38); }
+    .orbit-inner { color: #26321a; border-color: rgba(30,42,19,.28); }
+    .floating-note { color: #26321a; background: #efffb1; border: 1px solid rgba(30,42,19,.18); }
+    .floating-note.bottom { color: #26321a; background: #fff; }
+
+    .stats { gap: 10px; }
+    .stat-card,
+    .exam-card,
+    .panel,
+    .tool-panel,
+    .study-card,
+    .question-card,
+    .quiz-session,
+    .settings-dialog {
+      background: #11171a;
+      border: 1px solid #242b30;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .stat-card {
+      min-height: 108px;
+      background:
+        linear-gradient(135deg, rgba(217,255,99,.025), transparent 55%),
+        #11171a;
+    }
+    .stat-card:nth-child(1),
+    .stat-card:nth-child(2),
+    .stat-card:nth-child(3),
+    .stat-card:nth-child(4) {
+      background: #11171a;
+      border-color: #242b30;
+    }
+    .stat-icon,
+    .stat-icon.gold,
+    .stat-icon.blue,
+    .stat-icon.pink {
+      color: #d9ff63;
+      background: #1a2111;
+      border: 1px solid #303a21;
+    }
+    .stat-value { color: #edf2f3; }
+    .stat-label { color: #7f898e; }
+
+    .section-heading h2,
+    .panel-title,
+    .page-intro h1 {
+      color: #edf2f3;
+    }
+    .text-button { color: #b7c891; }
+    .text-button:hover { color: #d9ff63; }
+    .exam-grid { gap: 10px; }
+    .exam-card {
+      border-radius: 10px;
+    }
+    .exam-card:before {
+      height: 1px;
+      background: #4c5a34;
+    }
+    .exam-card:nth-child(1),
+    .exam-card:nth-child(2),
+    .exam-card:nth-child(3) {
+      background: #11171a;
+    }
+    .exam-card:nth-child(1) h3,
+    .exam-card:nth-child(2) h3,
+    .exam-card:nth-child(3) h3 {
+      color: #edf2f3;
+    }
+    .exam-card:nth-child(2):before { background: #805f46; }
+    .exam-card:nth-child(3):before { background: #527a84; }
+    .exam-symbol,
+    .exam-card:nth-child(2) .exam-symbol,
+    .exam-card:nth-child(3) .exam-symbol {
+      color: #d9ff63;
+      background: #1a2111;
+      border: 1px solid #303a21;
+    }
+    .exam-card p,
+    .exam-meta,
+    .exam-meta b { color: #949ea2; }
+    .exam-meta b { color: #dce3e5; }
+
+    .flashcard-preview,
+    .flashcard-stage,
+    .quiz-session,
+    .weak-topic,
+    .explanation {
+      background: #0e1417;
+      border: 1px solid #232d30;
+    }
+    .mini-card {
+      background: #d9ff63;
+      color: #11150d;
+      border: 5px solid #202619;
+      border-radius: 9px;
+    }
+    .mini-card span { color: #4c5a34; }
+    .progress-track { background: #20282b; }
+    .progress-fill { background: #d9ff63; }
+    .continue-row button,
+    .control-button.primary,
+    .plan-actions button:not(.secondary),
+    .quiz-actions button.primary,
+    .dialog-actions button[type="submit"] {
+      color: #11150d;
+      background: #d9ff63;
+      border-color: #d9ff63;
+      border-radius: 7px;
+    }
+    .continue-row button:hover,
+    .control-button.primary:hover {
+      color: #11150d;
+      background: #edffa9;
+    }
+
+    .filter-chip.selected {
+      color: #11150d;
+      background: #d9ff63;
+      border-color: #d9ff63;
+    }
+    .study-card {
+      background:
+        linear-gradient(rgba(217,255,99,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217,255,99,.018) 1px, transparent 1px),
+        #11171a;
+      background-size: 22px 22px;
+      border-color: #30383b;
+    }
+    .tag { background: #1a2111; color: #c0cf96; border: 1px solid #303a21; }
+    .tag.subject { background: #211b18; color: #d0ab92; border-color: #42342d; }
+    .option.correct { color: #dff6bc; background: #172114; border-color: #687d43; }
+    .option.incorrect { color: #ffc5b1; background: #261713; border-color: #815445; }
+    .question-card { border-radius: 10px; }
+    .question-actions { border-top: 1px solid #242b30; padding-top: 10px; }
+    .fact-tag { background: #171d20; color: #8f9a9e; border: 1px solid #293236; }
+    .question-action.active { color: #11150d; background: #d9ff63; border-color: #d9ff63; }
+
+    .study-chart { border-bottom-color: #242b30; }
+    .chart-bar { background: linear-gradient(180deg, #d9ff63, #778e35); }
+    .due-badge { color: #d9ff63; background: #1a2111; border: 1px solid #303a21; }
+    .weak-topic { background: #0e1417; border-color: #242b30; }
+    .weak-topic button { color: #11150d; background: #d9ff63; }
+
+    .settings-dialog {
+      background: #11171a;
+      border: 1px solid #30383b;
+    }
+    .settings-dialog::backdrop { background: rgba(3, 6, 8, .72); backdrop-filter: blur(8px); }
+    .settings-field input,
+    .settings-field select {
+      background: #0e1417;
+      color: #edf2f3;
+      border: 1px solid #293236;
+    }
+    .toast { background: #d9ff63; color: #11150d; border: 1px solid #eefbac; }
+
+    .auth-screen {
+      background: #090d10;
+    }
+    .auth-screen .brand-panel {
+      background:
+        linear-gradient(rgba(217,255,99,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217,255,99,.025) 1px, transparent 1px),
+        #10161a;
+      background-size: 32px 32px;
+      border: 1px solid #242b30;
+    }
+    .auth-screen .login-side { background: #090d10; }
+    .auth-screen .submit-button {
+      color: #11150d;
+      background: #d9ff63;
+      border-radius: 7px;
+    }
+    .auth-screen .field input {
+      background: #10161a;
+      border: 1px solid #293236;
+      color: #edf2f3;
+    }
+    .auth-screen .quiet-link { color: #b7c891; }
+
+    @media (max-width: 740px) {
+      .sidebar {
+        width: 100%;
+        background: rgba(9, 13, 16, .96);
+        border-top: 1px solid var(--line);
+      }
+      .main { margin-left: 0; }
+      .topbar { background: rgba(9, 13, 16, .92); }
+      .content { padding: 24px 16px 84px; }
+      .hero { min-height: 220px; }
+      .hero h2 { letter-spacing: -1.5px; }
+      .nav-button { border-radius: 6px; }
+      .nav-button.active { box-shadow: inset 0 1px #303a21; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" data-view="home" aria-label="Prepwise home">
+        <span class="brand-mark">p.</span>
+        <span class="brand-word">prepwise<small>YOUR STUDY SPACE</small></span>
+      </a>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav" aria-label="Study workspace">
+        <button class="nav-button active" data-view="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-text">Overview</span></button>
+        <button class="nav-button" data-view="flashcards"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">Flashcards</span><span class="nav-count" id="flashcard-count">12</span></button>
+        <button class="nav-button" data-view="pyqs"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-text">Practice</span></button>
+        <button class="nav-button" data-view="progress"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-text">Progress</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card">
+          <div class="streak-title"><span>Study streak</span><span class="streak-fire">✦ <span id="sidebar-streak">0</span> <span id="sidebar-streak-unit">days</span></span></div>
+          <p>Little progress each day adds up.</p>
+          <div class="streak-days" aria-label="Study activity this week">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="avatar" id="profile-avatar">AS</div>
+          <div><div class="profile-name" id="profile-name">Aarav Sharma</div><div class="profile-caption" id="profile-caption">JEE aspirant</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Study space&nbsp; / &nbsp;<strong id="breadcrumb-title">Overview</strong></div>
+        <div class="top-actions">
+          <label class="search-wrap"><input class="search" id="global-search" type="search" placeholder="Search topics, subjects..." aria-label="Search topics and questions" aria-describedby="search-status"></label>
+          <span id="search-status" class="search-status" role="status" aria-live="polite"></span>
+          <button class="icon-button" id="reminder-button" aria-label="Study reminders and daily goal" aria-haspopup="dialog">♧<span class="dot" id="reminder-dot" hidden></span></button>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme"><span id="theme-icon" aria-hidden="true">☾</span></button>
+          <a class="account-link" id="account-link" href="#login">Log in</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-view active" id="home-view">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="today-label"></p><h1>Good evening, <span id="welcome-name">Aarav</span> <span aria-hidden="true">✦</span></h1><p class="subhead">A little focused practice goes a long way. Ready?</p></div>
+            <div class="date-pill" id="prep-plan-pill">Your prep plan</div>
+          </div>
+          <section class="hero">
+            <div class="hero-copy">
+              <span class="hero-tag"><i></i> YOUR DAILY STUDY SESSION</span>
+              <h2>Small steps today.<br>Big results tomorrow.</h2>
+              <p>Pick up where you left off — <span id="cards-total">45</span> topic-based formula and concept cards are ready to review.</p>
+              <button class="hero-button" data-go="flashcards">Continue studying&nbsp; →</button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-inner">∑</div></div><div class="floating-note top">F = ma</div><div class="floating-note bottom">E = mc²</div></div>
+          </section>
+
+          <section class="stats" aria-label="Study statistics">
+            <article class="stat-card"><div class="stat-icon" aria-hidden="true">▤</div><div><div class="stat-label">Cards reviewed</div><div class="stat-value" id="reviewed-stat">0</div></div></article>
+            <article class="stat-card"><div class="stat-icon gold" aria-hidden="true">◎</div><div><div class="stat-label">Practice accuracy</div><div class="stat-value" id="accuracy-stat">—</div></div></article>
+            <article class="stat-card"><div class="stat-icon blue" aria-hidden="true">◷</div><div><div class="stat-label">Study time</div><div class="stat-value" id="study-time-stat">0m</div></div></article>
+            <article class="stat-card"><div class="stat-icon pink" aria-hidden="true">✦</div><div><div class="stat-label">Current streak</div><div class="stat-value"><span id="current-streak">0</span><span id="current-streak-unit" style="font-size:11px"> days</span></div></div></article>
+          </section>
+
+          <section class="panel plan-panel" aria-labelledby="plan-title">
+            <div class="section-heading"><h2 class="panel-title" id="plan-title">Your study plan</h2><span class="tiny-label">PERSONALIZED</span></div>
+            <div class="plan-grid">
+              <div class="plan-copy"><h3 id="recommendation-title">Start with a quick review</h3><p id="recommendation-copy">Review a flashcard or answer a practice question to build your personal study plan.</p></div>
+              <div class="plan-actions"><button data-go="pyqs" id="recommendation-action">Start practice</button><button class="secondary" id="goal-settings-button" type="button">Set daily goal</button></div>
+              <div class="goal-progress"><div class="progress-track"><div class="progress-fill" id="daily-goal-fill"></div></div><div class="continue-row"><span id="daily-goal-label">Today: 0 / 30 minutes</span><span id="reminder-summary">Reminder off</span></div></div>
+            </div>
+          </section>
+
+          <div class="section-heading"><h2>Your exam prep</h2><button class="text-button" data-go="pyqs">Explore practice&nbsp; →</button></div>
+          <section class="exam-grid">
+            <article class="exam-card"><div class="exam-top"><span class="exam-symbol">JM</span><span class="exam-status">Study ready</span></div><h3>JEE Main</h3><p>Build speed and strengthen your core concepts.</p><div class="exam-meta"><span><b>11</b> topics</span><span><b>12</b> practice Qs</span></div></article>
+            <article class="exam-card"><div class="exam-top"><span class="exam-symbol">JA</span><span class="exam-status">Study ready</span></div><h3>JEE Advanced</h3><p>Go deeper with multi-step problem solving.</p><div class="exam-meta"><span><b>10</b> topics</span><span><b>12</b> practice Qs</span></div></article>
+            <article class="exam-card"><div class="exam-top"><span class="exam-symbol">MC</span><span class="exam-status">Study ready</span></div><h3>MHT CET</h3><p>Sharpen accuracy for your state entrance exam.</p><div class="exam-meta"><span><b>9</b> topics</span><span><b>10</b> practice Qs</span></div></article>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel">
+              <div class="section-heading"><h2 class="panel-title">Pick up your flashcards</h2><div><span class="due-badge" id="due-badge">0 due today</span><button class="text-button" data-go="flashcards">View all</button></div></div>
+              <div class="flashcard-preview">
+                <div class="flashcard-info"><span class="tiny-label" id="home-card-category">PHYSICS · MECHANICS</span><h3 id="home-card-title">Newton's laws of motion</h3><p id="home-card-description">Review key ideas, formulas, and concepts with quick-fire cards.</p></div>
+                <div class="mini-card" id="home-card-mini" aria-hidden="true">F = ma<span>QUICK REVIEW</span></div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="deck-progress-fill"></div></div>
+              <div class="continue-row"><span id="deck-progress-label">Deck progress · 0 of 45 reviewed</span><button data-go="flashcards">Study deck&nbsp; →</button></div>
+            </article>
+            <article class="panel">
+              <div class="section-heading"><h2 class="panel-title">Recent activity</h2><button class="text-button" data-go="progress">See all</button></div>
+              <div class="activity-list" id="home-activity">
+                <div class="activity-item"><span class="activity-mark">✓</span><div><div class="activity-name">Kinematics flashcards</div><div class="activity-meta">Physics · Today</div></div><span class="activity-score">8/10</span></div>
+                <div class="activity-item"><span class="activity-mark">∑</span><div><div class="activity-name">Definite integration</div><div class="activity-meta">Mathematics · Yesterday</div></div><span class="activity-score">6/8</span></div>
+                <div class="activity-item"><span class="activity-mark">◈</span><div><div class="activity-name">Chemical bonding</div><div class="activity-meta">Chemistry · Yesterday</div></div><span class="activity-score">9/10</span></div>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="page-view" id="flashcards-view">
+          <div class="page-intro"><p class="eyebrow">ACTIVE RECALL</p><h1>Flashcards</h1><p class="subhead">Review formulas and concepts by exam, subject, chapter, and topic.</p></div>
+          <section class="tool-panel">
+            <div class="toolbar">
+              <div class="filter-row" id="flash-exam-filters" aria-label="Filter flashcards by exam">
+                <button class="filter-chip selected" data-exam="All">All exams</button><button class="filter-chip" data-exam="JEE Main">JEE Main</button><button class="filter-chip" data-exam="JEE Advanced">JEE Advanced</button><button class="filter-chip" data-exam="MHT CET">MHT CET</button>
+              </div>
+              <select class="select" id="subject-filter" aria-label="Filter by subject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select>
+              <select class="select" id="chapter-filter" aria-label="Filter flashcards by chapter"><option value="All">All chapters</option></select>
+              <select class="select" id="topic-filter" aria-label="Filter flashcards by topic"><option value="All">All topics</option></select>
+            </div>
+            <div class="flashcard-stage">
+              <article class="study-card" id="study-card" aria-live="polite">
+                <span class="tiny-label" id="card-category">PHYSICS · JEE MAIN</span>
+                <h2 id="card-question"></h2>
+                <p class="answer" id="card-answer"></p>
+                <div class="card-count" id="card-count"></div>
+              </article>
+            </div>
+            <div class="study-controls">
+              <button class="control-button" id="previous-card">← Previous</button>
+              <button class="control-button primary" id="flip-card">Show answer</button>
+              <button class="control-button" id="next-card">Next →</button>
+              <button class="control-button" id="shuffle-cards" aria-label="Shuffle cards">⇄</button>
+            </div>
+            <div class="srs-controls" id="srs-controls" aria-label="Rate this flashcard">
+              <button class="srs-button" type="button" data-rating="again">Again · 10m</button>
+              <button class="srs-button" type="button" data-rating="hard">Hard · 1d</button>
+              <button class="srs-button" type="button" data-rating="good">Good · 3d</button>
+              <button class="srs-button" type="button" data-rating="easy">Easy · 7d</button>
+            </div>
+            <p class="study-note">Tip: try to recall the answer before you flip the card.</p>
+          </section>
+        </section>
+
+        <section class="page-view" id="pyqs-view">
+          <div class="page-intro"><p class="eyebrow">PRACTICE WITH PURPOSE</p><h1>PYQ-style practice</h1><p class="subhead"><span id="pyq-total">45</span> original practice questions, organized by chapter and topic, with worked explanations.</p></div>
+          <section class="tool-panel">
+            <div class="toolbar">
+              <div class="filter-row" id="pyq-exam-filters" aria-label="Filter questions by exam">
+                <button class="filter-chip selected" data-exam="All">All exams</button><button class="filter-chip" data-exam="JEE Main">JEE Main</button><button class="filter-chip" data-exam="JEE Advanced">JEE Advanced</button><button class="filter-chip" data-exam="MHT CET">MHT CET</button>
+              </div>
+              <select class="select" id="pyq-subject-filter" aria-label="Filter questions by subject"><option value="All">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select>
+              <select class="select" id="pyq-chapter-filter" aria-label="Filter questions by chapter"><option value="All">All chapters</option></select>
+              <select class="select" id="pyq-topic-filter" aria-label="Filter questions by topic"><option value="All">All topics</option></select>
+            </div>
+            <section class="panel quiz-launch" aria-labelledby="quiz-launch-title">
+              <div><h2 id="quiz-launch-title">Quick quiz</h2><p>Take a scored 5-question quiz from your current filters.</p></div>
+              <button id="start-quiz" type="button">Start 5-question quiz</button>
+            </section>
+            <section class="quiz-session" id="quiz-session" hidden aria-label="Quick quiz" aria-live="polite">
+              <div class="quiz-meta"><span id="quiz-progress"></span><span id="quiz-score"></span></div>
+              <h2 class="quiz-question" id="quiz-question"></h2>
+              <div class="quiz-options" id="quiz-options"></div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+              <div class="quiz-actions"><button id="exit-quiz" type="button">Exit quiz</button><button class="primary" id="quiz-next" type="button" disabled>Next question</button></div>
+            </section>
+            <div class="pyq-list" id="pyq-list"></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="progress-view">
+          <div class="page-intro"><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My progress</h1><p class="subhead">A snapshot of your practice so far. Keep showing up and the results will follow.</p></div>
+          <section class="stats">
+            <article class="stat-card"><div class="stat-icon" aria-hidden="true">▤</div><div><div class="stat-label">Cards reviewed</div><div class="stat-value" id="progress-reviewed">0</div></div></article>
+            <article class="stat-card"><div class="stat-icon gold" aria-hidden="true">◎</div><div><div class="stat-label">Practice accuracy</div><div class="stat-value" id="progress-accuracy">—</div></div></article>
+            <article class="stat-card"><div class="stat-icon blue" aria-hidden="true">◷</div><div><div class="stat-label">Study sessions</div><div class="stat-value" id="session-stat">0</div></div></article>
+            <article class="stat-card"><div class="stat-icon pink" aria-hidden="true">✦</div><div><div class="stat-label">Best streak</div><div class="stat-value"><span id="best-streak">0</span> days</div></div></article>
+          </section>
+          <section class="progress-panel-grid">
+            <article class="panel">
+              <div class="section-heading"><h2 class="panel-title">Study time</h2><span class="tiny-label">LAST 7 DAYS</span></div>
+              <div class="study-chart" id="study-chart" aria-label="Study minutes over the last seven days"></div>
+            </article>
+            <article class="panel">
+              <div class="section-heading"><h2 class="panel-title">Weak topics</h2><span class="tiny-label">FOCUS AREA</span></div>
+              <div class="weak-topic-list" id="weak-topic-list"></div>
+            </article>
+          </section>
+          <section class="panel">
+            <div class="section-heading"><h2 class="panel-title">Recent practice</h2><span class="tiny-label">LAST 7 DAYS</span></div>
+            <div class="activity-list" id="progress-activity">
+              <div class="activity-item"><span class="activity-mark">✓</span><div><div class="activity-name">Kinematics flashcards</div><div class="activity-meta">Physics · Today</div></div><span class="activity-score">8/10</span></div>
+              <div class="activity-item"><span class="activity-mark">∑</span><div><div class="activity-name">Definite integration</div><div class="activity-meta">Mathematics · Yesterday</div></div><span class="activity-score">6/8</span></div>
+              <div class="activity-item"><span class="activity-mark">◈</span><div><div class="activity-name">Chemical bonding</div><div class="activity-meta">Chemistry · Yesterday</div></div><span class="activity-score">9/10</span></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+  <main class="auth-screen" id="auth-screen" hidden aria-label="Prepwise login">
+    <section class="brand-panel" aria-label="Prepwise introduction">
+      <a class="brand" href="#home" data-auth-home><span class="brand-mark">p.</span><span>prepwise<small>YOUR STUDY SPACE</small></span></a>
+      <div class="brand-message">
+        <span class="auth-pill">YOUR NEXT-LEVEL STUDY ERA STARTS HERE</span>
+        <h1>Study smart.<br>Stay <span>un-stoppable.</span></h1>
+        <p>Flashcards, exam-style practice, and a little daily momentum. Your JEE + MHT CET prep, in one place.</p>
+      </div>
+      <div class="formula-stack" aria-hidden="true"><div class="formula">F = ma</div><div class="formula">∫ f(x) dx</div><div class="formula">E = mc²</div></div>
+      <div class="brand-footer">
+        <span>Made for your big-brain era.</span>
+        <div class="student-proof"><span class="faces"><span>A</span><span>R</span><span>S</span></span><span>Study with your future self in mind</span></div>
+      </div>
+    </section>
+    <section class="login-side" aria-labelledby="login-title">
+      <div class="login-wrap">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2 id="login-title">Log in to Prepwise</h2>
+        <p class="intro" id="auth-intro">Your next study streak is one sign-in away.</p>
+        <div class="demo-note" id="auth-setup-note" role="status"></div>
+        <form id="login-form">
+          <div class="field" id="display-name-field" hidden>
+            <label for="login-name">Name</label>
+            <input id="login-name" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8">
+              <button class="show-password" id="show-password" type="button" aria-controls="login-password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="field" id="confirm-password-field" hidden>
+            <label for="confirm-password">Confirm password</label>
+            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your password">
+          </div>
+          <div class="field-options">
+            <a class="quiet-link" href="#" id="forgot-link">Forgot password?</a>
+          </div>
+          <button class="submit-button" id="auth-submit" type="submit">Log in&nbsp; →</button>
+          <p class="notice" id="login-notice" role="status" aria-live="polite"></p>
+        </form>
+        <p class="signup"><span id="auth-mode-prompt">New around here?</span> <a class="quiet-link" href="#" id="signup-link">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form class="settings-form" id="settings-form">
+      <h2 id="settings-title">Study goals &amp; reminders</h2>
+      <p>Set a daily study target. Browser reminders are checked when Prepwise is open; they cannot run while this local demo is closed.</p>
+      <label class="settings-field" for="daily-goal-input">Daily study goal (minutes)
+        <input id="daily-goal-input" type="number" min="5" max="240" step="5" value="30" required>
+      </label>
+      <label class="settings-field" for="reminder-time-input">Reminder time
+        <input id="reminder-time-input" type="time" value="18:00">
+      </label>
+      <label class="settings-field" for="exam-target-input">Exam target
+        <select class="select" id="exam-target-input">
+          <option value="JEE Main">JEE Main</option>
+          <option value="JEE Advanced">JEE Advanced</option>
+          <option value="MHT CET">MHT CET</option>
+          <option value="All exams">All exams</option>
+        </select>
+      </label>
+      <label class="settings-check"><input id="reminder-enabled-input" type="checkbox"> Enable a browser notification when the reminder is due (requires permission).</label>
+      <div class="dialog-actions"><button type="button" id="cancel-settings">Cancel</button><button type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const flashcards = [
+      { subject: "Physics", exam: "JEE Main", topic: "Mechanics", question: "What is the relation between net force, mass, and acceleration?", answer: "Newton's second law: the net force on an object equals its mass times its acceleration, ΣF = ma." },
+      { subject: "Physics", exam: "JEE Advanced", topic: "Electrostatics", question: "What does Gauss's law tell us about electric flux through a closed surface?", answer: "The net electric flux is the enclosed charge divided by ε₀: ΦE = Qenc / ε₀. Charges outside the surface contribute zero net flux." },
+      { subject: "Physics", exam: "MHT CET", topic: "Kinematics", question: "For a body starting from rest with constant acceleration a, how far does it travel in time t?", answer: "Using s = ut + ½at² and u = 0, the displacement is s = ½at²." },
+      { subject: "Physics", exam: "JEE Main", topic: "Waves", question: "How are wave speed, frequency, and wavelength related?", answer: "Wave speed v = fλ, where f is frequency and λ is wavelength." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Chemical bonding", question: "What is the hybridisation of carbon in methane (CH₄)?", answer: "sp³. One s and three p orbitals mix to form four equivalent tetrahedrally directed hybrid orbitals." },
+      { subject: "Chemistry", exam: "JEE Advanced", topic: "Equilibrium", question: "What happens to the equilibrium constant when a reaction is reversed?", answer: "It becomes the reciprocal: Kreverse = 1 / Kforward at the same temperature." },
+      { subject: "Chemistry", exam: "MHT CET", topic: "Electrochemistry", question: "What is the SI unit of molar conductivity?", answer: "S m² mol⁻¹ (siemens metre squared per mole)." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Thermodynamics", question: "At constant pressure, what does the enthalpy change of a reaction represent?", answer: "The heat absorbed or released by the system at constant pressure, provided only pressure–volume work is involved." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Calculus", question: "What is the derivative of sin x with respect to x?", answer: "cos x (with x measured in radians)." },
+      { subject: "Mathematics", exam: "JEE Advanced", topic: "Algebra", question: "For a 2 × 2 matrix A, what is the product of its eigenvalues?", answer: "The determinant of A, counting eigenvalues with their algebraic multiplicities." },
+      { subject: "Mathematics", exam: "MHT CET", topic: "Coordinate geometry", question: "What is the distance between points (x₁, y₁) and (x₂, y₂)?", answer: "√[(x₂ − x₁)² + (y₂ − y₁)²], from the Pythagorean theorem." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Probability", question: "If two events A and B are independent, how do you find P(A ∩ B)?", answer: "P(A ∩ B) = P(A) × P(B). Independence means that the occurrence of one does not change the probability of the other." },
+      { subject: "Physics", exam: "JEE Main", topic: "Kinematics", question: "For constant acceleration, what is the velocity after time t?", answer: "v = u + at, where u is initial velocity and a is constant acceleration." },
+      { subject: "Physics", exam: "JEE Advanced", topic: "Kinematics", question: "What is the displacement relation that does not use time?", answer: "v² = u² + 2as for constant acceleration along a straight line." },
+      { subject: "Physics", exam: "MHT CET", topic: "Work and energy", question: "How is the work done by a constant force calculated?", answer: "W = F s cos θ, where θ is the angle between the force and displacement." },
+      { subject: "Physics", exam: "JEE Main", topic: "Work and energy", question: "What is the kinetic energy of a body of mass m moving at speed v?", answer: "K = ½mv²." },
+      { subject: "Physics", exam: "JEE Advanced", topic: "Rotational motion", question: "What is the relation between torque, moment of inertia, and angular acceleration?", answer: "For rotation about a fixed axis, τnet = Iα." },
+      { subject: "Physics", exam: "MHT CET", topic: "Gravitation", question: "What is the gravitational field strength at distance r from a spherical mass M?", answer: "g = GM/r², directed toward the mass." },
+      { subject: "Physics", exam: "JEE Main", topic: "Electrostatics", question: "What is the magnitude of the electric field due to a point charge q at distance r?", answer: "E = k|q|/r² = |q|/(4πε₀r²) in vacuum." },
+      { subject: "Physics", exam: "JEE Advanced", topic: "Current electricity", question: "State Ohm's law for a conductor at constant physical conditions.", answer: "V = IR, where V is potential difference, I is current, and R is resistance." },
+      { subject: "Physics", exam: "MHT CET", topic: "Optics", question: "Write the thin-lens equation using the Cartesian sign convention.", answer: "1/f = 1/v − 1/u, where u and v are object and image distances." },
+      { subject: "Physics", exam: "JEE Main", topic: "Thermodynamics", question: "How much heat changes the temperature of mass m by ΔT?", answer: "Q = mcΔT for a process with constant specific heat capacity c and no phase change." },
+      { subject: "Physics", exam: "JEE Advanced", topic: "Simple harmonic motion", question: "What is the period of a mass-spring oscillator?", answer: "T = 2π√(m/k), for an ideal spring of constant k and mass m." },
+      { subject: "Physics", exam: "MHT CET", topic: "Waves", question: "How does the speed of a travelling wave relate to frequency and wavelength?", answer: "v = fλ." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Mole concept", question: "How do you calculate amount of substance from sample mass?", answer: "n = m/M, where m is sample mass and M is molar mass." },
+      { subject: "Chemistry", exam: "JEE Advanced", topic: "Mole concept", question: "How are particle count N and amount n related?", answer: "N = nNA, where NA is Avogadro's constant." },
+      { subject: "Chemistry", exam: "MHT CET", topic: "Solutions", question: "Define molarity in terms of solute amount and solution volume.", answer: "Molarity, c = n/V, measured in mol L⁻¹ when V is in litres." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Equilibrium", question: "How is pH defined for a dilute aqueous solution?", answer: "pH = −log₁₀[H₃O⁺], with concentration expressed relative to its standard state." },
+      { subject: "Chemistry", exam: "JEE Advanced", topic: "Equilibrium", question: "What is the equilibrium constant expression for aA + bB ⇌ cC + dD?", answer: "Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ), using equilibrium concentrations and omitting pure solids and liquids." },
+      { subject: "Chemistry", exam: "MHT CET", topic: "Electrochemistry", question: "How are standard Gibbs energy change and cell potential related?", answer: "ΔG° = −nFE°cell, where n is electrons transferred and F is the Faraday constant." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Chemical kinetics", question: "What is the half-life of a first-order reaction?", answer: "t½ = ln 2 / k ≈ 0.693/k; it does not depend on the initial concentration." },
+      { subject: "Chemistry", exam: "JEE Advanced", topic: "Solutions", question: "What is the boiling-point elevation for a dilute solution?", answer: "ΔTb = i Kb m, where i is the van't Hoff factor, Kb the ebullioscopic constant, and m molality." },
+      { subject: "Chemistry", exam: "MHT CET", topic: "Thermodynamics", question: "What is the relation between enthalpy and internal energy for ideal-gas reactions?", answer: "ΔH = ΔU + ΔngRT, where Δng is gaseous product moles minus gaseous reactant moles." },
+      { subject: "Chemistry", exam: "JEE Main", topic: "Chemical bonding", question: "What is the formal-charge formula for an atom in a Lewis structure?", answer: "Formal charge = valence electrons − nonbonding electrons − ½(bonding electrons)." },
+      { subject: "Chemistry", exam: "JEE Advanced", topic: "Chemical kinetics", question: "How does the Arrhenius equation relate rate constant to temperature?", answer: "k = A e^(−Ea/RT), where A is the frequency factor and Ea is activation energy." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Calculus", question: "What is d(xⁿ)/dx for a real constant n?", answer: "d(xⁿ)/dx = n xⁿ⁻¹ on intervals where the expression is defined." },
+      { subject: "Mathematics", exam: "JEE Advanced", topic: "Calculus", question: "What is the integral of xⁿ for n ≠ −1?", answer: "∫xⁿ dx = xⁿ⁺¹/(n+1) + C." },
+      { subject: "Mathematics", exam: "MHT CET", topic: "Trigonometry", question: "State the fundamental Pythagorean identity.", answer: "sin²x + cos²x = 1." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Coordinate geometry", question: "What is the distance from the origin to (x, y)?", answer: "r = √(x² + y²)." },
+      { subject: "Mathematics", exam: "JEE Advanced", topic: "Coordinate geometry", question: "Write the equation of a circle with centre (h, k) and radius r.", answer: "(x − h)² + (y − k)² = r²." },
+      { subject: "Mathematics", exam: "MHT CET", topic: "Matrices and determinants", question: "What is the determinant of a 2 × 2 matrix [[a,b],[c,d]]?", answer: "det(A) = ad − bc." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Sequences and series", question: "What is the sum of the first n terms of an arithmetic progression?", answer: "Sn = n/2 [2a + (n−1)d] = n(a + l)/2." },
+      { subject: "Mathematics", exam: "JEE Advanced", topic: "Probability", question: "What is the conditional probability of A given B, when P(B) > 0?", answer: "P(A|B) = P(A ∩ B) / P(B)." },
+      { subject: "Mathematics", exam: "MHT CET", topic: "Vectors and 3D geometry", question: "How do you calculate the dot product of vectors a and b?", answer: "a·b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃ in three dimensions." },
+      { subject: "Mathematics", exam: "JEE Main", topic: "Complex numbers", question: "What is the modulus of z = a + ib?", answer: "|z| = √(a² + b²)." }
+    ];
+
+    const questions = [
+      { exam: "JEE Main", subject: "Physics", topic: "Electrostatics", question: "A point charge q is placed at the centre of a cube. What is the net electric flux through the entire cube?", options: ["q / ε₀", "q / 6ε₀", "6q / ε₀", "Zero"], answer: 0, explanation: "By Gauss's law, the total flux through any closed surface enclosing q is q/ε₀. The cube's symmetry divides this equally among its six faces, but the total remains q/ε₀." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Calculus", question: "If f(x) = x² ln x for x > 0, what is f′(x)?", options: ["2x ln x + x", "2x ln x", "x ln x + 2x", "2 ln x + x"], answer: 0, explanation: "Apply the product rule: f′(x) = 2x ln x + x²(1/x) = 2x ln x + x." },
+      { exam: "MHT CET", subject: "Chemistry", topic: "Chemical bonding", question: "Which shape best describes a methane molecule?", options: ["Square planar", "Tetrahedral", "Trigonal planar", "Linear"], answer: 1, explanation: "Four bonding pairs around carbon arrange tetrahedrally to minimise repulsion. The H–C–H bond angle is approximately 109.5°." },
+      { exam: "JEE Main", subject: "Mathematics", topic: "Coordinate geometry", question: "The slope of a line perpendicular to a line with slope 2 is:", options: ["2", "−2", "−1/2", "1/2"], answer: 2, explanation: "For perpendicular non-vertical lines, m₁m₂ = −1. Thus the perpendicular slope is −1/2." },
+      { exam: "JEE Advanced", subject: "Physics", topic: "Work and energy", question: "A particle moves in one dimension under a conservative force. Which quantity remains constant if no non-conservative forces act?", options: ["Kinetic energy only", "Potential energy only", "Total mechanical energy", "Momentum in every case"], answer: 2, explanation: "For a conservative force, kinetic and potential energy can transform into one another, while their sum (total mechanical energy) remains constant." },
+      { exam: "MHT CET", subject: "Mathematics", topic: "Probability", question: "A fair coin is tossed twice. What is the probability of getting exactly one head?", options: ["1/4", "1/2", "3/4", "1"], answer: 1, explanation: "The equally likely outcomes are HH, HT, TH, TT. Exactly one head occurs in HT and TH, so the probability is 2/4 = 1/2." },
+      { exam: "JEE Main", subject: "Chemistry", topic: "Equilibrium", question: "For an exothermic equilibrium, what is the effect of increasing temperature on the equilibrium constant K?", options: ["K increases", "K decreases", "K stays unchanged", "K becomes zero"], answer: 1, explanation: "Heat acts like a product in an exothermic reaction. Raising temperature shifts equilibrium toward reactants, so K decreases." },
+      { exam: "MHT CET", subject: "Physics", topic: "Current electricity", question: "Two resistors of 2 Ω and 3 Ω are connected in series. What is their equivalent resistance?", options: ["1.2 Ω", "5 Ω", "6 Ω", "2.5 Ω"], answer: 1, explanation: "For series connections, resistances add: Req = 2 + 3 = 5 Ω." },
+      { exam: "JEE Advanced", subject: "Chemistry", topic: "Electrochemistry", question: "For a spontaneous galvanic cell reaction under standard conditions, which statement is correct?", options: ["E°cell is negative", "ΔG° is positive", "E°cell is positive", "The cell cannot produce current"], answer: 2, explanation: "For a spontaneous cell, ΔG° = −nFE°cell < 0, therefore E°cell > 0." },
+      { exam: "JEE Main", subject: "Physics", topic: "Kinematics", question: "A car starts from rest and accelerates uniformly at 3 m s⁻² for 4 s. What is its final speed?", options: ["7 m s⁻¹", "12 m s⁻¹", "16 m s⁻¹", "24 m s⁻¹"], answer: 1, explanation: "Use v = u + at. With u = 0, a = 3 m s⁻² and t = 4 s, v = 12 m s⁻¹." },
+      { exam: "JEE Advanced", subject: "Physics", topic: "Work and energy", question: "A net force does 18 J of work on a particle. By how much does its kinetic energy change?", options: ["−18 J", "0 J", "9 J", "18 J"], answer: 3, explanation: "The work–energy theorem gives Wnet = ΔK, so the kinetic energy increases by 18 J." },
+      { exam: "MHT CET", subject: "Physics", topic: "Gravitation", question: "If the distance from a point mass is doubled, its gravitational field strength becomes:", options: ["Twice as large", "Half as large", "One-quarter as large", "Four times as large"], answer: 2, explanation: "Since g = GM/r², doubling r reduces g to one quarter." },
+      { exam: "JEE Main", subject: "Physics", topic: "Current electricity", question: "A 12 V battery is connected across a 4 Ω resistor. What current flows?", options: ["0.33 A", "3 A", "8 A", "48 A"], answer: 1, explanation: "Ohm's law gives I = V/R = 12/4 = 3 A." },
+      { exam: "JEE Advanced", subject: "Physics", topic: "Optics", question: "An object is placed at 2f from a converging thin lens. Where is its image formed?", options: ["At f on the other side", "At 2f on the other side", "At infinity", "At 2f on the same side"], answer: 1, explanation: "The thin-lens equation gives an image at 2f on the opposite side when the object is at 2f." },
+      { exam: "MHT CET", subject: "Physics", topic: "Thermodynamics", question: "How much heat is needed to raise 0.5 kg of a material (c = 400 J kg⁻¹ K⁻¹) by 10 K?", options: ["200 J", "2,000 J", "20,000 J", "80,000 J"], answer: 1, explanation: "Q = mcΔT = 0.5 × 400 × 10 = 2,000 J." },
+      { exam: "JEE Main", subject: "Physics", topic: "Simple harmonic motion", question: "For an ideal spring-mass oscillator, what happens to its period if the attached mass is multiplied by four?", options: ["It doubles", "It halves", "It quadruples", "It is unchanged"], answer: 0, explanation: "T = 2π√(m/k), so multiplying m by four multiplies T by √4 = 2." },
+      { exam: "JEE Advanced", subject: "Physics", topic: "Waves", question: "A wave has frequency 50 Hz and wavelength 0.8 m. What is its speed?", options: ["40 m s⁻¹", "50.8 m s⁻¹", "62.5 m s⁻¹", "400 m s⁻¹"], answer: 0, explanation: "Wave speed v = fλ = 50 × 0.8 = 40 m s⁻¹." },
+      { exam: "JEE Main", subject: "Chemistry", topic: "Mole concept", question: "How many moles are present in 18 g of water? (M = 18 g mol⁻¹)", options: ["0.5 mol", "1 mol", "2 mol", "18 mol"], answer: 1, explanation: "n = m/M = 18/18 = 1 mol." },
+      { exam: "JEE Advanced", subject: "Chemistry", topic: "Equilibrium", question: "For N₂ + 3H₂ ⇌ 2NH₃, which is the correct Kc expression?", options: ["[N₂][H₂]³/[NH₃]²", "[NH₃]²/([N₂][H₂]³)", "[NH₃]/([N₂][H₂])", "[NH₃]²/[N₂][H₂]"], answer: 1, explanation: "Products go in the numerator and reactants in the denominator, each raised to its balanced coefficient." },
+      { exam: "MHT CET", subject: "Chemistry", topic: "Solutions", question: "A solution has [H₃O⁺] = 1 × 10⁻³ mol L⁻¹. Its pH is:", options: ["3", "−3", "7", "11"], answer: 0, explanation: "pH = −log₁₀(10⁻³) = 3." },
+      { exam: "JEE Main", subject: "Chemistry", topic: "Electrochemistry", question: "A galvanic cell has E°cell = 0.50 V and transfers 2 mol of electrons. What is the sign of ΔG°?", options: ["Positive", "Negative", "Zero", "Cannot be determined from E°"], answer: 1, explanation: "ΔG° = −nFE°cell. Positive E°cell and n make ΔG° negative." },
+      { exam: "JEE Advanced", subject: "Chemistry", topic: "Chemical kinetics", question: "A first-order reaction has k = 0.231 min⁻¹. Approximately what is its half-life?", options: ["0.33 min", "1.50 min", "3.00 min", "6.93 min"], answer: 2, explanation: "t½ = 0.693/k = 0.693/0.231 = 3.00 min." },
+      { exam: "MHT CET", subject: "Chemistry", topic: "Thermodynamics", question: "For a reaction with Δng = 1 at 300 K and ΔU = 5.0 kJ mol⁻¹, estimate ΔH (R = 8.3 J mol⁻¹ K⁻¹).", options: ["2.51 kJ mol⁻¹", "5.00 kJ mol⁻¹", "7.49 kJ mol⁻¹", "29.9 kJ mol⁻¹"], answer: 2, explanation: "ΔH = ΔU + ΔngRT = 5.0 + (1)(8.3)(300)/1000 ≈ 7.49 kJ mol⁻¹." },
+      { exam: "JEE Main", subject: "Chemistry", topic: "Chemical bonding", question: "How many lone pairs are on the central oxygen in H₂O?", options: ["0", "1", "2", "3"], answer: 2, explanation: "Oxygen has six valence electrons; after forming two O–H bonds it has two lone pairs." },
+      { exam: "JEE Advanced", subject: "Chemistry", topic: "Organic chemistry", question: "Which substrate most readily undergoes an SN1 reaction under comparable conditions?", options: ["Methyl chloride", "Ethyl chloride", "tert-Butyl chloride", "Chloromethane"], answer: 2, explanation: "SN1 rate depends on carbocation stability. The tertiary carbocation from tert-butyl chloride is the most stabilized of these choices." },
+      { exam: "JEE Main", subject: "Mathematics", topic: "Calculus", question: "If f(x) = x³ − 4x, what is f′(2)?", options: ["4", "8", "12", "16"], answer: 1, explanation: "f′(x) = 3x² − 4, hence f′(2) = 12 − 4 = 8." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Calculus", question: "Evaluate ∫₀¹ 2x dx.", options: ["0", "1", "2", "4"], answer: 1, explanation: "An antiderivative is x². Evaluating from 0 to 1 gives 1." },
+      { exam: "MHT CET", subject: "Mathematics", topic: "Trigonometry", question: "If sin θ = 3/5 and θ is acute, what is cos θ?", options: ["2/5", "3/4", "4/5", "5/4"], answer: 2, explanation: "Using sin²θ + cos²θ = 1, cos θ = √(1 − 9/25) = 4/5 for an acute angle." },
+      { exam: "JEE Main", subject: "Mathematics", topic: "Coordinate geometry", question: "What is the distance between (1, 2) and (4, 6)?", options: ["3", "4", "5", "7"], answer: 2, explanation: "Distance = √[(4−1)² + (6−2)²] = √25 = 5." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Matrices and determinants", question: "For A = [[2,1],[3,4]], what is det(A)?", options: ["5", "8", "11", "14"], answer: 0, explanation: "det(A) = 2×4 − 1×3 = 5." },
+      { exam: "MHT CET", subject: "Mathematics", topic: "Sequences and series", question: "What is the sum of the first 10 terms of the AP 2, 5, 8, ...?", options: ["145", "150", "155", "160"], answer: 2, explanation: "Here a = 2, d = 3 and n = 10. Sₙ = n/2[2a+(n−1)d] = 5(4+27) = 155." },
+      { exam: "JEE Main", subject: "Mathematics", topic: "Probability", question: "A bag contains 3 red and 2 blue balls. One ball is drawn. Given it is not blue, what is the probability it is red?", options: ["2/5", "3/5", "1/2", "1"], answer: 3, explanation: "Not blue means red in this two-colour bag, so P(red | not blue) = 1." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Vectors and 3D geometry", question: "For a = (1,2,0) and b = (2,−1,3), what is a·b?", options: ["0", "1", "2", "4"], answer: 0, explanation: "a·b = 1×2 + 2×(−1) + 0×3 = 0." },
+      { exam: "MHT CET", subject: "Mathematics", topic: "Complex numbers", question: "What is the modulus of z = 3 + 4i?", options: ["1", "5", "7", "25"], answer: 1, explanation: "|z| = √(3² + 4²) = 5." },
+      { exam: "JEE Main", subject: "Physics", topic: "Kinematics", question: "At the highest point of a projectile's path, which statement is true (neglect air resistance)?", options: ["Both velocity components are zero", "Vertical velocity is zero but horizontal velocity remains constant", "Horizontal velocity is zero but vertical velocity remains constant", "Acceleration is zero"], answer: 1, explanation: "Gravity reduces the vertical component to zero at the top. The horizontal component remains constant, while acceleration is still g downward." },
+      { exam: "JEE Advanced", subject: "Physics", topic: "Rotational motion", question: "A particle moves in a circle of radius 5 m at a speed of 10 m s⁻¹. What is its centripetal acceleration?", options: ["2 m s⁻²", "5 m s⁻²", "20 m s⁻²", "50 m s⁻²"], answer: 2, explanation: "a_c = v²/r = 10²/5 = 20 m s⁻²." },
+      { exam: "MHT CET", subject: "Physics", topic: "Electrostatics", question: "A 2 μF capacitor is connected to a 6 V source. What charge does it store?", options: ["3 μC", "8 μC", "12 μC", "24 μC"], answer: 2, explanation: "Q = CV = 2 μF × 6 V = 12 μC." },
+      { exam: "JEE Main", subject: "Physics", topic: "Mechanics", question: "A 2 kg object moves at 3 m s⁻¹. What is its linear momentum?", options: ["1.5 kg m s⁻¹", "5 kg m s⁻¹", "6 kg m s⁻¹", "9 kg m s⁻¹"], answer: 2, explanation: "Linear momentum p = mv = 2 × 3 = 6 kg m s⁻¹." },
+      { exam: "JEE Advanced", subject: "Chemistry", topic: "Atomic structure", question: "How many neutrons are present in a neutral atom of sodium-23 (atomic number 11)?", options: ["11", "12", "23", "34"], answer: 1, explanation: "Number of neutrons = mass number − atomic number = 23 − 11 = 12." },
+      { exam: "MHT CET", subject: "Chemistry", topic: "Organic chemistry", question: "Which functional group is represented by R–CHO?", options: ["Ketone", "Aldehyde", "Carboxylic acid", "Alcohol"], answer: 1, explanation: "R–CHO contains a terminal carbonyl group bonded to hydrogen, which defines an aldehyde." },
+      { exam: "JEE Main", subject: "Chemistry", topic: "Atomic structure", question: "In the hydrogen atom, the energy of the n = 2 level is −3.4 eV and that of n = 1 is −13.6 eV. What energy is released for the transition n = 2 to n = 1?", options: ["3.4 eV", "10.2 eV", "13.6 eV", "17.0 eV"], answer: 1, explanation: "The energy difference is (−3.4) − (−13.6) = 10.2 eV, emitted as the electron moves to the lower level." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Calculus", question: "Evaluate limₓ→₀ (sin 3x)/x, with x measured in radians.", options: ["0", "1", "3", "Does not exist"], answer: 2, explanation: "Write (sin 3x)/x = 3[sin(3x)/(3x)]. The standard limit sin t/t = 1 gives 3." },
+      { exam: "MHT CET", subject: "Mathematics", topic: "Binomial theorem", question: "What is the coefficient of x² in the expansion of (1 + x)⁵?", options: ["5", "10", "15", "20"], answer: 1, explanation: "The x² term has coefficient ⁵C₂ = 10." },
+      { exam: "JEE Main", subject: "Mathematics", topic: "Permutations and combinations", question: "How many distinct arrangements can be made using all four letters of MATH?", options: ["12", "16", "24", "48"], answer: 2, explanation: "All four letters are distinct, so the number of arrangements is 4! = 24." },
+      { exam: "JEE Advanced", subject: "Mathematics", topic: "Conic sections", question: "For the parabola y² = 12x, what is the x-coordinate of its focus?", options: ["3", "6", "12", "−3"], answer: 0, explanation: "Compare y² = 4ax with 4a = 12, so a = 3. The focus is (3, 0)." }
+    ];
+
+    const chapterByCategory = {
+      "Physics|Kinematics": "Kinematics",
+      "Physics|Mechanics": "Laws of Motion",
+      "Physics|Work and energy": "Work, Energy and Power",
+      "Physics|Rotational motion": "Rotational Motion",
+      "Physics|Gravitation": "Gravitation",
+      "Physics|Electrostatics": "Electrostatics",
+      "Physics|Current electricity": "Current Electricity",
+      "Physics|Optics": "Ray Optics and Optical Instruments",
+      "Physics|Thermodynamics": "Thermodynamics",
+      "Physics|Simple harmonic motion": "Oscillations",
+      "Physics|Waves": "Waves",
+      "Chemistry|Mole concept": "Some Basic Concepts of Chemistry",
+      "Chemistry|Atomic structure": "Structure of Atom",
+      "Chemistry|Chemical bonding": "Chemical Bonding and Molecular Structure",
+      "Chemistry|Equilibrium": "Equilibrium",
+      "Chemistry|Electrochemistry": "Electrochemistry",
+      "Chemistry|Thermodynamics": "Chemical Thermodynamics",
+      "Chemistry|Solutions": "Solutions",
+      "Chemistry|Chemical kinetics": "Chemical Kinetics",
+      "Chemistry|Organic chemistry": "Organic Chemistry: Basic Principles",
+      "Mathematics|Calculus": "Calculus",
+      "Mathematics|Algebra": "Matrices and Determinants",
+      "Mathematics|Coordinate geometry": "Coordinate Geometry",
+      "Mathematics|Probability": "Probability",
+      "Mathematics|Trigonometry": "Trigonometry",
+      "Mathematics|Matrices and determinants": "Matrices and Determinants",
+      "Mathematics|Sequences and series": "Sequences and Series",
+      "Mathematics|Vectors and 3D geometry": "Vectors and Three-Dimensional Geometry",
+      "Mathematics|Complex numbers": "Complex Numbers",
+      "Mathematics|Binomial theorem": "Binomial Theorem",
+      "Mathematics|Permutations and combinations": "Permutations and Combinations",
+      "Mathematics|Conic sections": "Conic Sections"
+    };
+
+    function topicFor(record) {
+      const prompt = record.question.toLowerCase();
+      if (record.subject === "Physics") {
+        if (record.topic === "Kinematics") {
+          if (prompt.includes("highest point")) return "Projectile motion";
+          if (prompt.includes("does not use time")) return "Time-independent equation";
+          if (prompt.includes("velocity after time") || prompt.includes("final speed")) return "Velocity-time relation";
+          return "Displacement under constant acceleration";
+        }
+        if (record.topic === "Mechanics") return "Newton's second law";
+        if (record.topic === "Work and energy") return prompt.includes("kinetic energy") ? "Kinetic energy" : "Work by a constant force";
+        if (record.topic === "Electrostatics") {
+          if (prompt.includes("flux")) return "Gauss's law";
+          if (prompt.includes("capacitor")) return "Capacitance relation";
+          return "Electric field of a point charge";
+        }
+        if (record.topic === "Rotational motion") return prompt.includes("centripetal") ? "Centripetal acceleration" : "Rotational dynamics";
+        if (record.topic === "Current electricity") return "Ohm's law and circuits";
+        if (record.topic === "Gravitation") return "Gravitational field";
+        if (record.topic === "Optics") return "Thin lens equation";
+        if (record.topic === "Thermodynamics") return "Heat and specific heat";
+        if (record.topic === "Simple harmonic motion") return "Mass-spring oscillator";
+        if (record.topic === "Waves") return "Wave speed";
+      }
+      if (record.subject === "Chemistry") {
+        if (record.topic === "Mole concept") return prompt.includes("particle count") ? "Avogadro relation" : "Moles and molar mass";
+        if (record.topic === "Atomic structure") return prompt.includes("neutrons") ? "Isotopes and neutron number" : "Bohr energy levels";
+        if (record.topic === "Chemical bonding") return prompt.includes("formal-charge") ? "Formal charge" : prompt.includes("lone pairs") ? "Lewis structures" : "Hybridisation and molecular shape";
+        if (record.topic === "Equilibrium") return prompt.includes("ph ") ? "pH and ionic equilibrium" : prompt.includes("reversed") ? "Equilibrium when reactions reverse" : "Equilibrium constant";
+        if (record.topic === "Electrochemistry") return prompt.includes("molar conductivity") ? "Molar conductivity" : "Cell potential and Gibbs energy";
+        if (record.topic === "Thermodynamics") return prompt.includes("enthalpy change") ? "Enthalpy at constant pressure" : "Enthalpy and internal energy";
+        if (record.topic === "Solutions") return prompt.includes("boiling") ? "Colligative properties" : "Molarity";
+        if (record.topic === "Chemical kinetics") return prompt.includes("arrhenius") ? "Arrhenius equation" : "First-order reaction half-life";
+        if (record.topic === "Organic chemistry") return prompt.includes("sn1") ? "SN1 reaction mechanism" : "Aldehyde functional group";
+      }
+      if (record.subject === "Mathematics") {
+        if (record.topic === "Calculus") return prompt.includes("integral") || prompt.includes("evaluate") ? "Integration" : prompt.includes("lim") ? "Standard limits" : "Differentiation";
+        if (record.topic === "Coordinate geometry") return prompt.includes("circle") ? "Equation of a circle" : prompt.includes("slope") ? "Slope of perpendicular lines" : "Distance formula";
+        if (record.topic === "Matrices and determinants" || record.topic === "Algebra") return prompt.includes("eigenvalues") ? "Eigenvalues and determinants" : "Determinant of a 2 × 2 matrix";
+        if (record.topic === "Sequences and series") return "Arithmetic progression";
+        if (record.topic === "Vectors and 3D geometry") return prompt.includes("dot product") ? "Scalar product" : "Vector geometry";
+        if (record.topic === "Complex numbers") return "Modulus and argument";
+        if (record.topic === "Binomial theorem") return "Binomial coefficients";
+        if (record.topic === "Permutations and combinations") return "Arrangements";
+        if (record.topic === "Conic sections") return "Parabola and focus";
+        if (record.topic === "Probability") return prompt.includes("conditional") ? "Conditional probability" : prompt.includes("given it is not") ? "Conditional probability" : "Independent events";
+        if (record.topic === "Trigonometry") return "Trigonometric identities";
+      }
+      return record.topic;
+    }
+
+    [...flashcards, ...questions].forEach(record => {
+      record.chapter = chapterByCategory[`${record.subject}|${record.topic}`] || record.topic;
+      record.studyTopic = topicFor(record);
+    });
+
+    const progressStorageKey = "prepwise-study-progress-v1";
+    const themeStorageKey = "prepwise-theme";
+    const defaultProgress = () => ({
+      reviewedCardKeys: [],
+      lastCardKey: "",
+      answers: [],
+      activities: [],
+      studyDates: [],
+      studySeconds: 0,
+      studyByDate: {},
+      sessions: 0,
+      dailyGoalMinutes: 30,
+      reminderTime: "18:00",
+      remindersEnabled: false,
+      lastReminderDate: "",
+      examTarget: "All exams",
+      cardSchedules: {},
+      bookmarks: [],
+      reportedQuestions: []
+    });
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(progressStorageKey) || "null");
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) return defaultProgress();
+        const fallback = defaultProgress();
+        return {
+          ...fallback,
+          ...saved,
+          reviewedCardKeys: Array.isArray(saved.reviewedCardKeys) ? saved.reviewedCardKeys : fallback.reviewedCardKeys,
+          answers: Array.isArray(saved.answers) ? saved.answers : fallback.answers,
+          activities: Array.isArray(saved.activities) ? saved.activities : fallback.activities,
+          studyDates: Array.isArray(saved.studyDates) ? saved.studyDates : fallback.studyDates,
+          studyByDate: saved.studyByDate && typeof saved.studyByDate === "object" ? saved.studyByDate : fallback.studyByDate,
+          cardSchedules: saved.cardSchedules && typeof saved.cardSchedules === "object" ? saved.cardSchedules : fallback.cardSchedules,
+          bookmarks: Array.isArray(saved.bookmarks) ? saved.bookmarks : fallback.bookmarks,
+          reportedQuestions: Array.isArray(saved.reportedQuestions) ? saved.reportedQuestions : fallback.reportedQuestions,
+          examTarget: typeof saved.examTarget === "string" ? saved.examTarget : fallback.examTarget,
+          dailyGoalMinutes: Number.isFinite(Number(saved.dailyGoalMinutes)) ? Math.min(240, Math.max(5, Number(saved.dailyGoalMinutes))) : fallback.dailyGoalMinutes
+        };
+      } catch (error) {
+        console.error("Could not load Prepwise study progress.", error);
+        return defaultProgress();
+      }
+    }
+    const progress = loadProgress();
+    const state = {
+      view: "home",
+      exam: "All",
+      subject: "All",
+      chapter: "All",
+      topic: "All",
+      cardIndex: 0,
+      questionExam: "All",
+      questionSubject: "All",
+      questionChapter: "All",
+      questionTopic: "All",
+      query: "",
+      reviewedCards: new Set(progress.reviewedCardKeys),
+      sessionStarted: false,
+      accountProgressRestored: false,
+      quiz: { items: [], index: 0, answers: [], active: false }
+    };
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    const SUPABASE_URL = "https://lwluhzxzapwanxjpegie.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-IDBoUcl4RIxv4ePjlX18w_2qNvxaE-";
+    let authClient = null;
+    let authUser = null;
+    let authMode = "login";
+    let authInitializationFailed = false;
+
+    const hasSupabaseConfig = SUPABASE_URL.startsWith("https://")
+      && !SUPABASE_URL.includes("YOUR_PROJECT_REF")
+      && SUPABASE_PUBLISHABLE_KEY.length > 20
+      && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
+    if (hasSupabaseConfig && window.supabase?.createClient) {
+      try {
+        authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      } catch (error) {
+        authInitializationFailed = true;
+        console.error("Could not initialize Supabase authentication.", error);
+      }
+    }
+    $("#auth-setup-note").textContent = authClient
+      ? "Sign-in and study progress sync are handled by Supabase. Progress is saved on this device and restored to your account when signed in."
+      : authInitializationFailed
+        ? "Supabase could not be initialized. Verify the project URL and publishable key, then reload this page."
+        : "Account sign-in is not configured yet. Add your Supabase project URL and publishable key to SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in this page's script. Use only the public key, never a service-role key.";
+
+    function applyTheme(theme, save = false) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      $("#theme-icon").textContent = isDark ? "☀" : "☾";
+      $("#theme-toggle").setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+      $("#theme-toggle").setAttribute("title", `Switch to ${isDark ? "light" : "dark"} theme`);
+      $("#theme-toggle").setAttribute("aria-pressed", String(isDark));
+      $('meta[name="theme-color"]').setAttribute("content", isDark ? "#17151f" : "#f7f8f5");
+      if (save) {
+        try {
+          localStorage.setItem(themeStorageKey, isDark ? "dark" : "light");
+        } catch (error) {
+          console.error("Could not save the Prepwise theme preference.", error);
+          showToast("Theme changed, but this browser could not save your preference.");
+        }
+      }
+    }
+
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    $("#theme-toggle").addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+
+    async function restoreAccountProgress() {
+      if (!authUser || state.accountProgressRestored) return;
+      state.accountProgressRestored = true;
+      const saved = authUser.user_metadata?.prepwise_progress;
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return;
+      const merged = { ...progress, ...saved };
+      if (saved.reviewedCardKeys && Array.isArray(saved.reviewedCardKeys)) {
+        merged.reviewedCardKeys = saved.reviewedCardKeys;
+        state.reviewedCards = new Set(saved.reviewedCardKeys);
+      }
+      if (Array.isArray(saved.answers)) merged.answers = saved.answers;
+      if (Array.isArray(saved.activities)) merged.activities = saved.activities;
+      if (Array.isArray(saved.studyDates)) merged.studyDates = saved.studyDates;
+      if (saved.studyByDate && typeof saved.studyByDate === "object") merged.studyByDate = saved.studyByDate;
+      if (saved.cardSchedules && typeof saved.cardSchedules === "object") merged.cardSchedules = saved.cardSchedules;
+      if (Array.isArray(saved.bookmarks)) merged.bookmarks = saved.bookmarks;
+      if (Array.isArray(saved.reportedQuestions)) merged.reportedQuestions = saved.reportedQuestions;
+      Object.assign(progress, merged);
+      persistProgress();
+      syncAccount();
+      updateStats();
+      renderRecentActivity();
+    }
+
+    function syncAccount() {
+      const accountLink = $("#account-link");
+      $("#profile-caption").textContent = `${progress.examTarget || "All exams"} aspirant`;
+      if (authUser) void restoreAccountProgress();
+      if (authUser) {
+        const metadataName = authUser.user_metadata?.display_name;
+        const displayName = typeof metadataName === "string" && metadataName.trim()
+          ? metadataName.trim()
+          : authUser.email?.split("@")[0] || "Student";
+        $("#welcome-name").textContent = displayName.split(/\s+/)[0];
+        $("#profile-name").textContent = displayName;
+        $("#profile-avatar").textContent = displayName.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+        accountLink.textContent = "Log out";
+        accountLink.href = "#";
+        accountLink.setAttribute("aria-label", "Log out of Prepwise");
+      } else {
+        accountLink.textContent = "Log in";
+        accountLink.href = "#login";
+        accountLink.setAttribute("aria-label", "Log in to Prepwise");
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const signup = mode === "signup";
+      const reset = mode === "reset";
+      $("#display-name-field").hidden = !signup;
+      $("#confirm-password-field").hidden = !signup && !reset;
+      $("#confirm-password").required = signup || reset;
+      $("#login-name").required = signup;
+      $("#forgot-link").hidden = signup || reset;
+      $("#auth-submit").textContent = signup ? "Create account" : reset ? "Update password" : "Log in  →";
+      $("#login-title").textContent = signup ? "Create your account" : reset ? "Choose a new password" : "Log in to Prepwise";
+      $("#auth-intro").textContent = signup
+        ? "Create an account to get started with Prepwise."
+        : reset
+          ? "Choose a new password for your Prepwise account."
+          : "Your next study streak is one sign-in away.";
+      $("#auth-mode-prompt").textContent = signup ? "Already have an account?" : reset ? "Remembered your password?" : "New around here?";
+      $("#signup-link").textContent = signup || reset ? "Log in" : "Create an account";
+      $("#login-password").autocomplete = signup || reset ? "new-password" : "current-password";
+      $("#login-password").placeholder = reset ? "Enter a new password" : "Enter your password";
+      $("#login-password").value = "";
+      $("#confirm-password").value = "";
+      $("#login-notice").textContent = "";
+    }
+
+    function showLogin() {
+      $("#app").hidden = true;
+      $("#auth-screen").hidden = false;
+      $("#login-notice").textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      $("#login-email").focus();
+    }
+
+    function getRedirectUrl() {
+      if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return undefined;
+      return new URL(window.location.pathname, window.location.origin).href;
+    }
+
+    function authErrorMessage(error) {
+      const message = String(error?.message || "").toLowerCase();
+      if (message.includes("invalid login credentials") || message.includes("invalid_credentials")) {
+        return "Email or password is incorrect. If you just created your account, confirm your email first.";
+      }
+      if (message.includes("email not confirmed")) return "Please confirm your email using the link we sent before logging in.";
+      if (message.includes("already registered") || message.includes("already been registered")) return "Could not create an account with this email. Try logging in or resetting the password.";
+      if (message.includes("password") && (message.includes("at least") || message.includes("weak"))) return "Choose a stronger password that meets your Supabase password policy.";
+      if (message.includes("rate limit") || message.includes("too many requests")) return "Too many attempts. Please wait a little and try again.";
+      return error?.message || "Authentication failed. Please try again.";
+    }
+
+    async function initializeAuth() {
+      if (!authClient) {
+        if (hasSupabaseConfig && !window.supabase?.createClient) {
+          console.error("Supabase authentication is unavailable because its client script did not load.");
+          $("#auth-setup-note").textContent = "Authentication could not start because the Supabase client did not load. Check your internet connection and reload this page.";
+        }
+        return;
+      }
+
+      authClient.auth.onAuthStateChange((event, session) => {
+        authUser = session?.user || null;
+        syncAccount();
+        if (event === "PASSWORD_RECOVERY") {
+          setAuthMode("reset");
+          showLogin();
+        }
+      });
+      try {
+        const { data, error } = await authClient.auth.getSession();
+        if (error) throw error;
+        authUser = data.session?.user || null;
+        syncAccount();
+        if (authUser) showDashboard();
+      } catch (error) {
+        console.error("Could not restore the Supabase session.", error);
+        $("#login-notice").textContent = "Could not restore your sign-in session. Please log in again.";
+      }
+    }
+
+    syncAccount();
+    initializeAuth();
+
+    function showDashboard() {
+      $("#auth-screen").hidden = true;
+      $("#app").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncChapterOptions(selector, records, exam, subject, selectedChapter) {
+      const filter = $(selector);
+      const chapters = [...new Set(records
+        .filter(item => (exam === "All" || item.exam === exam) && (subject === "All" || item.subject === subject))
+        .map(item => item.chapter))].sort((a, b) => a.localeCompare(b));
+      filter.replaceChildren(new Option("All chapters", "All"), ...chapters.map(chapter => new Option(chapter, chapter)));
+      filter.value = chapters.includes(selectedChapter) ? selectedChapter : "All";
+      return filter.value;
+    }
+
+    function syncTopicOptions(selector, records, exam, subject, chapter, selectedTopic) {
+      const filter = $(selector);
+      const topics = [...new Set(records
+        .filter(item =>
+          (exam === "All" || item.exam === exam) &&
+          (subject === "All" || item.subject === subject) &&
+          (chapter === "All" || item.chapter === chapter)
+        )
+        .map(item => item.studyTopic))].sort((a, b) => a.localeCompare(b));
+      filter.replaceChildren(new Option("All topics", "All"), ...topics.map(topic => new Option(topic, topic)));
+      filter.value = topics.includes(selectedTopic) ? selectedTopic : "All";
+      return filter.value;
+    }
+
+    const filteredCards = () => flashcards.filter(card =>
+      (state.exam === "All" || card.exam === state.exam) &&
+      (state.subject === "All" || card.subject === state.subject) &&
+      (state.chapter === "All" || card.chapter === state.chapter) &&
+      (state.topic === "All" || card.studyTopic === state.topic) &&
+      (!state.query || `${card.subject} ${card.exam} ${card.chapter} ${card.studyTopic} ${card.question} ${card.answer}`.toLowerCase().includes(state.query))
+    ).sort((a, b) => {
+      const aDue = progress.cardSchedules[cardKey(a)]?.due || 0;
+      const bDue = progress.cardSchedules[cardKey(b)]?.due || 0;
+      return aDue - bDue;
+    });
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("visible"), 2400);
+    }
+
+    function localDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function persistProgress() {
+      try {
+        progress.reviewedCardKeys = [...state.reviewedCards];
+        localStorage.setItem(progressStorageKey, JSON.stringify(progress));
+        if (authClient && authUser) {
+          clearTimeout(persistProgress.syncTimer);
+          persistProgress.syncTimer = setTimeout(async () => {
+            try {
+              await authClient.auth.updateUser({ data: { prepwise_progress: progress } });
+            } catch (error) {
+              console.error("Could not sync Prepwise progress to Supabase.", error);
+            }
+          }, 600);
+        }
+        return true;
+      } catch (error) {
+        console.error("Could not save Prepwise study progress.", error);
+        showToast("Progress could not be saved in this browser.");
+        return false;
+      }
+    }
+
+    function beginStudySession() {
+      const today = localDateKey();
+      if (!progress.studyDates.includes(today)) progress.studyDates.push(today);
+      if (!state.sessionStarted) {
+        progress.sessions += 1;
+        state.sessionStarted = true;
+      }
+    }
+
+    function addActivity(title, subject, score, kind) {
+      beginStudySession();
+      progress.activities.unshift({ title, subject, score, kind, at: Date.now() });
+      progress.activities = progress.activities.slice(0, 30);
+      persistProgress();
+      updateStats();
+      renderRecentActivity();
+    }
+
+    function recordAnswer(question, selected, kind = "Practice") {
+      const correct = selected === question.answer;
+      progress.answers.push({ subject: question.subject, topic: question.studyTopic, correct, at: Date.now() });
+      progress.answers = progress.answers.slice(-500);
+      addActivity(`${question.studyTopic} practice`, question.subject, correct ? "Correct" : "Review", kind);
+      return correct;
+    }
+
+    function renderRecentActivity() {
+      ["#home-activity", "#progress-activity"].forEach(selector => {
+        const list = $(selector);
+        if (!progress.activities.length) {
+          const empty = document.createElement("p");
+          empty.className = "activity-empty";
+          empty.textContent = "Your completed study activities will appear here.";
+          list.replaceChildren(empty);
+          return;
+        }
+        const weekAgo = Date.now() - 7 * 86400000;
+        const recent = progress.activities.filter(activity => Number(activity.at) >= weekAgo).slice(0, 5);
+        if (!recent.length) {
+          const empty = document.createElement("p");
+          empty.className = "activity-empty";
+          empty.textContent = "No study activity in the last seven days yet.";
+          list.replaceChildren(empty);
+          return;
+        }
+        const rows = recent.map(activity => {
+          const row = document.createElement("div");
+          row.className = "activity-item";
+          const mark = document.createElement("span");
+          mark.className = "activity-mark";
+          mark.textContent = activity.kind === "Flashcard" ? "▤" : activity.score === "Correct" ? "✓" : "↻";
+          const details = document.createElement("div");
+          const name = document.createElement("div");
+          name.className = "activity-name";
+          name.textContent = activity.title;
+          const meta = document.createElement("div");
+          meta.className = "activity-meta";
+          meta.textContent = `${activity.subject} · ${new Date(activity.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+          const score = document.createElement("span");
+          score.className = "activity-score";
+          score.textContent = activity.score;
+          details.append(name, meta);
+          row.append(mark, details, score);
+          return row;
+        });
+        list.replaceChildren(...rows);
+      });
+    }
+
+    function calculateStreaks() {
+      const dates = new Set(progress.studyDates);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      let current = 0;
+      const cursor = dates.has(localDateKey(today)) ? today : dates.has(localDateKey(yesterday)) ? yesterday : null;
+      if (cursor) {
+        const day = new Date(cursor);
+        while (dates.has(localDateKey(day))) {
+          current += 1;
+          day.setDate(day.getDate() - 1);
+        }
+      }
+      let best = 0;
+      let run = 0;
+      let previous = null;
+      [...dates].sort().forEach(key => {
+        const day = new Date(`${key}T00:00:00`);
+        const delta = previous ? Math.round((day - previous) / 86400000) : 0;
+        run = delta === 1 ? run + 1 : 1;
+        best = Math.max(best, run);
+        previous = day;
+      });
+      return { current, best };
+    }
+
+    function renderStudyPlan() {
+      const today = localDateKey();
+      const minutesToday = Math.floor((progress.studyByDate[today] || 0) / 60);
+      const goal = progress.dailyGoalMinutes;
+      $("#daily-goal-label").textContent = `Today: ${minutesToday} / ${goal} minutes`;
+      $("#daily-goal-fill").style.width = `${Math.min(100, Math.round(minutesToday / goal * 100))}%`;
+      $("#reminder-summary").textContent = progress.remindersEnabled ? `Reminder · ${progress.reminderTime}` : "Reminder off";
+      $("#reminder-dot").hidden = !progress.remindersEnabled;
+
+      const subjects = ["Physics", "Chemistry", "Mathematics"];
+      const counts = subjects.map(subject => {
+        const answers = progress.answers.filter(answer => answer.subject === subject);
+        return { subject, total: answers.length, correct: answers.filter(answer => answer.correct).length };
+      });
+      const withAccuracy = counts.filter(item => item.total);
+      let weakest;
+      if (withAccuracy.length) {
+        weakest = withAccuracy.sort((a, b) => (a.correct / a.total) - (b.correct / b.total))[0].subject;
+      } else {
+        weakest = counts.sort((a, b) => a.total - b.total)[0].subject;
+      }
+      const nextQuestion = questions.find(item => item.subject === weakest && !progress.answers.some(answer => answer.topic === item.studyTopic && answer.subject === item.subject)) ||
+        questions.find(item => item.subject === weakest);
+      if (withAccuracy.length) {
+        const performance = counts.find(item => item.subject === weakest);
+        $("#recommendation-title").textContent = `${weakest} could use a little focus`;
+        $("#recommendation-copy").textContent = `${Math.round(performance.correct / performance.total * 100)}% accuracy across ${performance.total} answers. Try ${nextQuestion.studyTopic} next.`;
+      } else {
+        $("#recommendation-title").textContent = `${weakest} is a good place to start`;
+        $("#recommendation-copy").textContent = `You haven't practiced this subject yet. Try ${nextQuestion.studyTopic} to build your first progress signal.`;
+      }
+      $("#recommendation-action").textContent = `Practice ${weakest}`;
+      $("#recommendation-action").dataset.subject = weakest;
+    }
+
+    function renderResumePreview() {
+      const card = flashcards.find(item => `${item.exam}|${item.subject}|${item.topic}|${item.question}` === progress.lastCardKey);
+      if (!card) return;
+      $("#home-card-category").textContent = `${card.subject} · ${card.topic}`.toUpperCase();
+      $("#home-card-title").textContent = card.studyTopic;
+      $("#home-card-description").textContent = "Pick up from the card you last reviewed.";
+      const mini = $("#home-card-mini");
+      const prompt = document.createTextNode(card.answer.length > 28 ? `${card.answer.slice(0, 25)}…` : card.answer);
+      const label = document.createElement("span");
+      label.textContent = "QUICK REVIEW";
+      mini.replaceChildren(prompt, label);
+    }
+
+    function renderStudyChart() {
+      const chart = $("#study-chart");
+      const days = [];
+      for (let offset = 6; offset >= 0; offset -= 1) {
+        const date = new Date();
+        date.setDate(date.getDate() - offset);
+        days.push({
+          key: localDateKey(date),
+          label: date.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2)
+        });
+      }
+      const minutes = days.map(day => Math.floor((progress.studyByDate[day.key] || 0) / 60));
+      const max = Math.max(30, ...minutes);
+      chart.replaceChildren(...days.map((day, index) => {
+        const column = document.createElement("div");
+        column.className = "chart-day";
+        const bar = document.createElement("div");
+        bar.className = "chart-bar";
+        bar.style.height = `${Math.max(3, Math.round(minutes[index] / max * 100))}%`;
+        bar.title = `${minutes[index]} minutes`;
+        const label = document.createElement("span");
+        label.className = "chart-label";
+        label.textContent = day.label;
+        column.append(bar, label);
+        return column;
+      }));
+    }
+
+    function renderWeakTopics() {
+      const list = $("#weak-topic-list");
+      const totals = new Map();
+      progress.answers.forEach(answer => {
+        if (!answer.topic) return;
+        const key = `${answer.subject}|${answer.topic}`;
+        const current = totals.get(key) || { subject: answer.subject, topic: answer.topic, total: 0, correct: 0 };
+        current.total += 1;
+        if (answer.correct) current.correct += 1;
+        totals.set(key, current);
+      });
+      const weak = [...totals.values()]
+        .filter(item => item.total >= 2)
+        .sort((a, b) => (a.correct / a.total) - (b.correct / b.total) || b.total - a.total)
+        .slice(0, 4);
+      if (!weak.length) {
+        list.innerHTML = '<p class="activity-empty">Answer a few practice questions and weak topics will appear here.</p>';
+        return;
+      }
+      list.replaceChildren(...weak.map(item => {
+        const row = document.createElement("div");
+        row.className = "weak-topic";
+        const details = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "weak-topic-name";
+        name.textContent = item.topic;
+        const meta = document.createElement("div");
+        meta.className = "weak-topic-meta";
+        meta.textContent = `${item.subject} · ${Math.round(item.correct / item.total * 100)}% accuracy`;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Practice";
+        button.addEventListener("click", () => {
+          state.questionSubject = item.subject;
+          state.questionTopic = item.topic;
+          state.questionChapter = "All";
+          $("#pyq-subject-filter").value = item.subject;
+          $("#pyq-topic-filter").value = item.topic;
+          state.questionExam = "All";
+          navigate("pyqs");
+        });
+        details.append(name, meta);
+        row.append(details, button);
+        return row;
+      }));
+    }
+
+    function updateStats() {
+      const accuracy = progress.answers.length
+        ? `${Math.round(progress.answers.filter(answer => answer.correct).length / progress.answers.length * 100)}%`
+        : "—";
+      const reviewed = state.reviewedCards.size;
+      const streaks = calculateStreaks();
+      const totalSeconds = Math.max(0, progress.studySeconds);
+      const timeLabel = totalSeconds >= 3600
+        ? `${Math.floor(totalSeconds / 3600)}h ${Math.floor(totalSeconds % 3600 / 60)}m`
+        : `${Math.floor(totalSeconds / 60)}m`;
+      $("#reviewed-stat").textContent = String(reviewed);
+      $("#progress-reviewed").textContent = String(reviewed);
+      $("#accuracy-stat").textContent = accuracy;
+      $("#progress-accuracy").textContent = accuracy;
+      $("#session-stat").textContent = String(progress.sessions);
+      $("#study-time-stat").textContent = timeLabel;
+      $("#current-streak").textContent = String(streaks.current);
+      $("#sidebar-streak").textContent = String(streaks.current);
+      $("#current-streak-unit").textContent = streaks.current === 1 ? " day" : " days";
+      $("#sidebar-streak-unit").textContent = streaks.current === 1 ? "day" : "days";
+      $("#best-streak").textContent = String(streaks.best);
+      $("#deck-progress-label").textContent = `Deck progress · ${reviewed} of ${flashcards.length} reviewed`;
+      $("#deck-progress-fill").style.width = `${flashcards.length ? Math.min(100, reviewed / flashcards.length * 100) : 0}%`;
+      const now = Date.now();
+      const dueCount = flashcards.filter(card => {
+        const key = `${card.exam}|${card.subject}|${card.topic}|${card.question}`;
+        return !progress.cardSchedules[key] || progress.cardSchedules[key].due <= now;
+      }).length;
+      $("#due-badge").textContent = `${dueCount} due today`;
+      $("#profile-caption").textContent = `${progress.examTarget || "All exams"} aspirant`;
+      const days = $$(".streak-days span");
+      days.forEach(day => day.classList.remove("done"));
+      const today = new Date();
+      const mondayOffset = (today.getDay() + 6) % 7;
+      const monday = new Date(today);
+      monday.setDate(today.getDate() - mondayOffset);
+      days.forEach((day, index) => {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + index);
+        if (progress.studyDates.includes(localDateKey(date))) day.classList.add("done");
+      });
+      renderStudyPlan();
+      renderResumePreview();
+      renderStudyChart();
+      renderWeakTopics();
+    }
+
+    let lastStudyTick = Date.now();
+    function trackStudyTime() {
+      const now = Date.now();
+      const elapsed = Math.min(20, Math.floor((now - lastStudyTick) / 1000));
+      lastStudyTick = now;
+      if (elapsed > 0 && document.visibilityState === "visible" && ["flashcards", "pyqs"].includes(state.view)) {
+        const today = localDateKey();
+        progress.studySeconds += elapsed;
+        progress.studyByDate[today] = (progress.studyByDate[today] || 0) + elapsed;
+        persistProgress();
+        updateStats();
+      }
+    }
+
+    function showDueReminder() {
+      if (!progress.remindersEnabled || !("Notification" in window) || Notification.permission !== "granted") return;
+      const now = new Date();
+      const currentTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const today = localDateKey(now);
+      if (currentTime >= progress.reminderTime && progress.lastReminderDate !== today) {
+        try {
+          new Notification("A little Prepwise goes a long way", { body: "Your daily study reminder is here. Ready for a focused session?" });
+          progress.lastReminderDate = today;
+          persistProgress();
+        } catch (error) {
+          console.error("Could not show the Prepwise reminder notification.", error);
+          showToast("Could not show the study reminder in this browser.");
+        }
+      }
+    }
+
+    function navigate(view) {
+      if (!document.getElementById(`${view}-view`)) return;
+      const previousView = state.view;
+      trackStudyTime();
+      state.view = view;
+      $$(".page-view").forEach(section => section.classList.toggle("active", section.id === `${view}-view`));
+      $$(".nav-button").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === view);
+        if (button.dataset.view === view) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      $("#breadcrumb-title").textContent = ({ home: "Overview", flashcards: "Flashcards", pyqs: "PYQ practice", progress: "My progress" })[view];
+      if (view === "flashcards") {
+        $("#cards-total").textContent = String(flashcards.length);
+        $("#pyq-total").textContent = String(questions.length);
+        const resumeCard = previousView === "home" && !state.query
+          ? flashcards.find(card => `${card.exam}|${card.subject}|${card.topic}|${card.question}` === progress.lastCardKey)
+          : null;
+        if (resumeCard) {
+          state.exam = resumeCard.exam;
+          state.subject = resumeCard.subject;
+          state.chapter = resumeCard.chapter;
+          state.topic = resumeCard.studyTopic;
+          $("#subject-filter").value = state.subject;
+          $$("#flash-exam-filters .filter-chip").forEach(chip => {
+            const selected = chip.dataset.exam === state.exam;
+            chip.classList.toggle("selected", selected);
+            chip.setAttribute("aria-pressed", String(selected));
+          });
+        }
+        state.chapter = syncChapterOptions("#chapter-filter", flashcards, state.exam, state.subject, state.chapter);
+        state.topic = syncTopicOptions("#topic-filter", flashcards, state.exam, state.subject, state.chapter, state.topic);
+        if (resumeCard) {
+          $("#chapter-filter").value = state.chapter;
+          $("#topic-filter").value = state.topic;
+          state.cardIndex = Math.max(0, filteredCards().findIndex(card => `${card.exam}|${card.subject}|${card.topic}|${card.question}` === progress.lastCardKey));
+        }
+        renderFlashcard();
+      }
+      if (view === "pyqs") {
+        state.questionChapter = syncChapterOptions("#pyq-chapter-filter", questions, state.questionExam, state.questionSubject, state.questionChapter);
+        state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, state.questionTopic);
+        renderQuestions();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderFlashcard() {
+      const cards = filteredCards();
+      if (state.cardIndex >= cards.length) state.cardIndex = Math.max(0, cards.length - 1);
+      const card = cards[state.cardIndex];
+      const cardEl = $("#study-card");
+      cardEl.classList.remove("show-answer");
+      $("#flip-card").textContent = "Show answer";
+      if (!card) {
+        $("#card-category").textContent = "NO MATCHES";
+        $("#card-question").textContent = "No cards found";
+        $("#card-answer").textContent = "Try another subject, exam, or search term.";
+        $("#card-count").textContent = "";
+        $("#flashcard-count").textContent = "0";
+        return;
+      }
+      $("#card-category").textContent = `${card.subject.toUpperCase()} · ${card.exam.toUpperCase()} · ${card.chapter.toUpperCase()} · ${card.studyTopic.toUpperCase()}`;
+      $("#card-question").textContent = card.question;
+      $("#card-answer").textContent = card.answer;
+      $("#card-count").textContent = `Card ${state.cardIndex + 1} of ${cards.length}`;
+      $("#flashcard-count").textContent = String(cards.length);
+    }
+
+    function cardKey(card) {
+      return `${card.exam}|${card.subject}|${card.topic}|${card.question}`;
+    }
+
+    function scheduleCard(rating) {
+      const card = filteredCards()[state.cardIndex];
+      if (!card) return;
+      const key = cardKey(card);
+      const existing = progress.cardSchedules[key] || { interval: 0, ease: 2.5, due: 0 };
+      let intervalMinutes;
+      let ease = existing.ease;
+      if (rating === "again") {
+        intervalMinutes = 10;
+        ease = Math.max(1.3, ease - 0.2);
+      } else if (rating === "hard") {
+        intervalMinutes = 1440;
+        ease = Math.max(1.3, ease - 0.1);
+      } else if (rating === "good") {
+        intervalMinutes = 4320;
+        ease = Math.min(3.5, ease + 0.05);
+      } else {
+        intervalMinutes = 10080;
+        ease = Math.min(3.5, ease + 0.15);
+      }
+      progress.cardSchedules[key] = {
+        interval: intervalMinutes,
+        ease,
+        due: Date.now() + intervalMinutes * 60000,
+        rating,
+        reviewedAt: Date.now()
+      };
+      persistProgress();
+      beginStudySession();
+      addActivity(`${card.studyTopic} flashcards`, card.subject, rating[0].toUpperCase() + rating.slice(1), "Flashcard");
+      updateStats();
+      $("#study-card").classList.remove("show-answer");
+      $("#flip-card").textContent = "Show answer";
+      const cards = filteredCards();
+      state.cardIndex = cards.length ? (state.cardIndex + 1) % cards.length : 0;
+      renderFlashcard();
+      showToast(`Card scheduled for review: ${rating}.`);
+    }
+
+    function filteredQuestions() {
+      return questions.filter(item =>
+        (state.questionExam === "All" || item.exam === state.questionExam) &&
+        (state.questionSubject === "All" || item.subject === state.questionSubject) &&
+        (state.questionChapter === "All" || item.chapter === state.questionChapter) &&
+        (state.questionTopic === "All" || item.studyTopic === state.questionTopic) &&
+        (!state.query || `${item.exam} ${item.subject} ${item.chapter} ${item.studyTopic} ${item.question} ${item.options.join(" ")} ${item.explanation}`.toLowerCase().includes(state.query))
+      );
+    }
+
+    function renderQuestions() {
+      const list = $("#pyq-list");
+      const found = filteredQuestions();
+      if (!found.length) {
+        list.innerHTML = '<div class="empty-state">No questions match your filters. Try a different search or subject.</div>';
+        return;
+      }
+      list.innerHTML = found.map((item, index) => {
+        const originalIndex = questions.indexOf(item);
+        const difficulty = item.exam === "JEE Advanced" ? "Advanced" : item.exam === "JEE Main" ? "Moderate" : "Quick";
+        const estimate = item.exam === "JEE Advanced" ? "3–4 min" : item.exam === "JEE Main" ? "2–3 min" : "1–2 min";
+        const bookmarked = progress.bookmarks.includes(originalIndex);
+        const reported = progress.reportedQuestions.includes(originalIndex);
+        return `<article class="question-card" data-question="${originalIndex}">
+          <div class="question-meta"><div class="question-tags"><span class="tag">${item.exam}</span><span class="tag subject">${item.subject}</span></div><span class="question-number">${item.chapter} · ${item.studyTopic} · Q${index + 1}</span></div>
+          <p class="question-text">${item.question}</p>
+          <div class="options">${item.options.map((option, optionIndex) => `<button class="option" data-option="${optionIndex}">${String.fromCharCode(65 + optionIndex)}. ${option}</button>`).join("")}</div>
+          <p class="explanation">${item.explanation}</p>
+          <div class="question-actions">
+            <div class="question-facts"><span class="fact-tag">${difficulty}</span><span class="fact-tag">${estimate}</span></div>
+            <div class="question-action-row">
+              <button class="question-action${bookmarked ? " active" : ""}" type="button" data-question-action="bookmark" aria-pressed="${bookmarked}">${bookmarked ? "Bookmarked" : "Bookmark"}</button>
+              <button class="question-action${reported ? " active" : ""}" type="button" data-question-action="report" aria-pressed="${reported}">${reported ? "Reported" : "Report"}</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+      $$(".question-card", list).forEach(card => $$(".option", card).forEach(button => {
+        button.addEventListener("click", () => answerQuestion(card, Number(button.dataset.option)));
+      }));
+      $$(".question-card", list).forEach(card => $$(".question-action", card).forEach(button => {
+        button.addEventListener("click", () => {
+          const questionIndex = Number(card.dataset.question);
+          const action = button.dataset.questionAction;
+          const collection = action === "bookmark" ? progress.bookmarks : progress.reportedQuestions;
+          const existing = collection.includes(questionIndex);
+          if (existing) {
+            collection.splice(collection.indexOf(questionIndex), 1);
+          } else {
+            collection.push(questionIndex);
+          }
+          button.classList.toggle("active", !existing);
+          button.setAttribute("aria-pressed", String(!existing));
+          button.textContent = action === "bookmark"
+            ? (!existing ? "Bookmarked" : "Bookmark")
+            : (!existing ? "Reported" : "Report");
+          persistProgress();
+          showToast(action === "bookmark"
+            ? (!existing ? "Question bookmarked." : "Bookmark removed.")
+            : (!existing ? "Thanks. Problem marked for review." : "Report removed."));
+        });
+      }));
+    }
+
+    function startQuiz() {
+      const pool = filteredQuestions().slice();
+      if (!pool.length) {
+        showToast("No questions match the current filters.");
+        return;
+      }
+      const incorrectTopics = new Set(progress.answers.filter(answer => !answer.correct).map(answer => `${answer.subject}|${answer.topic}`));
+      pool.sort((a, b) => {
+        const aWeak = incorrectTopics.has(`${a.subject}|${a.studyTopic}`) ? 1 : 0;
+        const bWeak = incorrectTopics.has(`${b.subject}|${b.studyTopic}`) ? 1 : 0;
+        return bWeak - aWeak;
+      });
+      for (let index = pool.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [pool[index], pool[swap]] = [pool[swap], pool[index]];
+      }
+      state.quiz = { items: pool.slice(0, 5), index: 0, answers: [], active: true, saved: false };
+      $("#quiz-session").hidden = false;
+      $("#quiz-session").scrollIntoView({ behavior: "smooth", block: "center" });
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const quiz = state.quiz;
+      const container = $("#quiz-session");
+      $("#quiz-options").replaceChildren();
+      $("#quiz-feedback").textContent = "";
+      if (quiz.index >= quiz.items.length) {
+        const correct = quiz.answers.filter(Boolean).length;
+        $("#quiz-progress").textContent = "Quiz complete";
+        $("#quiz-score").textContent = `Score: ${correct} / ${quiz.items.length}`;
+        $("#quiz-question").textContent = correct === quiz.items.length ? "Excellent work!" : "Nice effort. Keep practicing!";
+        $("#quiz-feedback").textContent = `You answered ${correct} of ${quiz.items.length} questions correctly. Check the explanations in practice below to review the concepts.`;
+        $("#quiz-next").textContent = "Finish quiz";
+        $("#quiz-next").disabled = false;
+        return;
+      }
+      const question = quiz.items[quiz.index];
+      $("#quiz-progress").textContent = `Question ${quiz.index + 1} of ${quiz.items.length} · ${question.subject}`;
+      $("#quiz-score").textContent = `Correct: ${quiz.answers.filter(Boolean).length}`;
+      $("#quiz-question").textContent = question.question;
+      $("#quiz-next").textContent = quiz.index === quiz.items.length - 1 ? "See results" : "Next question";
+      $("#quiz-next").disabled = true;
+      question.options.forEach((label, index) => {
+        const option = document.createElement("button");
+        option.className = "option";
+        option.type = "button";
+        option.textContent = `${String.fromCharCode(65 + index)}. ${label}`;
+        option.addEventListener("click", () => answerQuizQuestion(index));
+        $("#quiz-options").append(option);
+      });
+      container.setAttribute("aria-label", `Question ${quiz.index + 1} of ${quiz.items.length}`);
+    }
+
+    function answerQuizQuestion(selected) {
+      const quiz = state.quiz;
+      const question = quiz.items[quiz.index];
+      if (quiz.answers.length > quiz.index) return;
+      const correct = selected === question.answer;
+      quiz.answers.push(correct);
+      progress.answers.push({ subject: question.subject, topic: question.studyTopic, correct, at: Date.now() });
+      progress.answers = progress.answers.slice(-500);
+      beginStudySession();
+      persistProgress();
+      updateStats();
+      const options = $$("#quiz-options .option");
+      options.forEach((option, index) => {
+        option.disabled = true;
+        if (index === question.answer) option.classList.add("correct");
+        else if (index === selected) option.classList.add("incorrect");
+      });
+      $("#quiz-feedback").textContent = `${correct ? "Correct!" : "Not quite."} ${question.explanation}`;
+      $("#quiz-next").disabled = false;
+    }
+
+    function finishQuiz() {
+      const correct = state.quiz.answers.filter(Boolean).length;
+      if (!state.quiz.saved) {
+        addActivity("Quick quiz", "Mixed subjects", `${correct}/${state.quiz.items.length}`, "Quiz");
+        state.quiz.saved = true;
+      }
+      $("#quiz-session").hidden = true;
+      $("#start-quiz").focus();
+      showToast(`Quiz complete: ${correct} of ${state.quiz.items.length} correct.`);
+    }
+
+    function answerQuestion(card, selected) {
+      if (card.dataset.answered === "true") return;
+      card.dataset.answered = "true";
+      const question = questions[Number(card.dataset.question)];
+      const options = $$(".option", card);
+      options.forEach((option, index) => {
+        option.disabled = true;
+        if (index === question.answer) option.classList.add("correct");
+        else if (index === selected) option.classList.add("incorrect");
+      });
+      $(".explanation", card).classList.add("visible");
+      recordAnswer(question, selected);
+      updateStats();
+    }
+
+    $$(".nav-button").forEach(button => button.addEventListener("click", () => navigate(button.dataset.view)));
+    $$("[data-go]").forEach(button => button.addEventListener("click", () => {
+      if (button.id === "recommendation-action") {
+        state.questionExam = "All";
+        $$("#pyq-exam-filters .filter-chip").forEach(chip => {
+          const selected = chip.dataset.exam === "All";
+          chip.classList.toggle("selected", selected);
+          chip.setAttribute("aria-pressed", String(selected));
+        });
+        state.questionSubject = button.dataset.subject;
+        $("#pyq-subject-filter").value = state.questionSubject;
+        state.questionChapter = syncChapterOptions("#pyq-chapter-filter", questions, state.questionExam, state.questionSubject, "All");
+        state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, "All");
+        renderQuestions();
+      }
+      navigate(button.dataset.go);
+    }));
+    $$(".app .brand").forEach(link => link.addEventListener("click", event => { event.preventDefault(); navigate("home"); }));
+    $$("#flash-exam-filters .filter-chip, #pyq-exam-filters .filter-chip").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.classList.contains("selected")));
+    });
+    $$("#flash-exam-filters .filter-chip").forEach(button => button.addEventListener("click", () => {
+      $$("#flash-exam-filters .filter-chip").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+      state.exam = button.dataset.exam;
+      state.chapter = syncChapterOptions("#chapter-filter", flashcards, state.exam, state.subject, state.chapter);
+      state.topic = syncTopicOptions("#topic-filter", flashcards, state.exam, state.subject, state.chapter, state.topic);
+      state.cardIndex = 0;
+      renderFlashcard();
+    }));
+    $("#subject-filter").addEventListener("change", event => {
+      state.subject = event.target.value;
+      state.chapter = syncChapterOptions("#chapter-filter", flashcards, state.exam, state.subject, state.chapter);
+      state.topic = syncTopicOptions("#topic-filter", flashcards, state.exam, state.subject, state.chapter, state.topic);
+      state.cardIndex = 0;
+      renderFlashcard();
+    });
+    $("#chapter-filter").addEventListener("change", event => {
+      state.chapter = event.target.value;
+      state.topic = syncTopicOptions("#topic-filter", flashcards, state.exam, state.subject, state.chapter, state.topic);
+      state.cardIndex = 0;
+      renderFlashcard();
+    });
+    $("#topic-filter").addEventListener("change", event => {
+      state.topic = event.target.value;
+      state.cardIndex = 0;
+      renderFlashcard();
+    });
+    $$("#pyq-exam-filters .filter-chip").forEach(button => button.addEventListener("click", () => {
+      $$("#pyq-exam-filters .filter-chip").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+      state.questionExam = button.dataset.exam;
+      state.questionChapter = syncChapterOptions("#pyq-chapter-filter", questions, state.questionExam, state.questionSubject, state.questionChapter);
+      state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, state.questionTopic);
+      renderQuestions();
+    }));
+    $("#pyq-subject-filter").addEventListener("change", event => {
+      state.questionSubject = event.target.value;
+      state.questionChapter = syncChapterOptions("#pyq-chapter-filter", questions, state.questionExam, state.questionSubject, state.questionChapter);
+      state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, state.questionTopic);
+      renderQuestions();
+    });
+    $("#pyq-chapter-filter").addEventListener("change", event => {
+      state.questionChapter = event.target.value;
+      state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, state.questionTopic);
+      renderQuestions();
+    });
+    $("#pyq-topic-filter").addEventListener("change", event => {
+      state.questionTopic = event.target.value;
+      renderQuestions();
+    });
+    $("#flip-card").addEventListener("click", () => {
+      const card = $("#study-card");
+      const reveal = !card.classList.contains("show-answer");
+      card.classList.toggle("show-answer", reveal);
+      $("#flip-card").textContent = reveal ? "Hide answer" : "Show answer";
+      if (reveal && filteredCards().length) {
+        const card = filteredCards()[state.cardIndex];
+        const key = `${card.exam}|${card.subject}|${card.topic}|${card.question}`;
+        progress.lastCardKey = key;
+        state.reviewedCards.add(key);
+        addActivity(`${card.studyTopic} flashcards`, card.subject, "Reviewed", "Flashcard");
+      }
+    });
+    $$("#srs-controls .srs-button").forEach(button => {
+      button.addEventListener("click", () => scheduleCard(button.dataset.rating));
+    });
+    $("#previous-card").addEventListener("click", () => {
+      const cards = filteredCards();
+      if (cards.length) state.cardIndex = (state.cardIndex - 1 + cards.length) % cards.length;
+      renderFlashcard();
+    });
+    $("#next-card").addEventListener("click", () => {
+      const cards = filteredCards();
+      if (cards.length) state.cardIndex = (state.cardIndex + 1) % cards.length;
+      renderFlashcard();
+    });
+    $("#shuffle-cards").addEventListener("click", () => {
+      const cards = filteredCards();
+      if (cards.length > 1) {
+        const current = state.cardIndex;
+        while (state.cardIndex === current) state.cardIndex = Math.floor(Math.random() * cards.length);
+        renderFlashcard();
+      }
+    });
+    $("#global-search").addEventListener("input", event => {
+      state.query = event.target.value.trim().toLowerCase();
+      state.cardIndex = 0;
+      const cardCount = filteredCards().length;
+      const questionCount = filteredQuestions().length;
+      $("#search-status").textContent = state.query ? `${cardCount} flashcards and ${questionCount} practice questions match. Press Enter to open results.` : "";
+      if (state.view === "flashcards") renderFlashcard();
+      if (state.view === "pyqs") renderQuestions();
+    });
+    $("#global-search").addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      if (!state.query) {
+        navigate("home");
+        return;
+      }
+      const cardCount = filteredCards().length;
+      const questionCount = filteredQuestions().length;
+      const target = cardCount ? "flashcards" : "pyqs";
+      navigate(target);
+      showToast(`${cardCount} flashcards and ${questionCount} practice questions found. Use the navigation to switch results.`);
+    });
+    function openGoalSettings() {
+      $("#daily-goal-input").value = String(progress.dailyGoalMinutes);
+      $("#reminder-time-input").value = progress.reminderTime;
+      $("#reminder-enabled-input").checked = progress.remindersEnabled;
+      $("#exam-target-input").value = progress.examTarget || "All exams";
+      $("#settings-dialog").showModal();
+    }
+    $("#reminder-button").addEventListener("click", openGoalSettings);
+    $("#goal-settings-button").addEventListener("click", openGoalSettings);
+    $("#cancel-settings").addEventListener("click", () => $("#settings-dialog").close());
+    $("#settings-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const minutes = Number($("#daily-goal-input").value);
+      if (!Number.isInteger(minutes) || minutes < 5 || minutes > 240) {
+        $("#daily-goal-input").setCustomValidity("Choose a daily goal from 5 to 240 minutes.");
+        $("#daily-goal-input").reportValidity();
+        return;
+      }
+      $("#daily-goal-input").setCustomValidity("");
+      let remindersEnabled = $("#reminder-enabled-input").checked;
+      if (remindersEnabled) {
+        if (!("Notification" in window)) {
+          remindersEnabled = false;
+          showToast("Notifications are not supported in this browser.");
+        } else {
+          try {
+            const permission = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+            if (permission !== "granted") {
+              remindersEnabled = false;
+              showToast("Notification permission was not granted; your study goal was saved.");
+            }
+          } catch (error) {
+            console.error("Could not request notification permission.", error);
+            remindersEnabled = false;
+            showToast("Could not enable notifications; your study goal was saved.");
+          }
+        }
+      }
+      progress.dailyGoalMinutes = minutes;
+      progress.reminderTime = $("#reminder-time-input").value || "18:00";
+      progress.remindersEnabled = remindersEnabled;
+      progress.examTarget = $("#exam-target-input").value;
+      $("#prep-plan-pill").textContent = progress.examTarget === "All exams"
+        ? "Your exam prep plan"
+        : `Your ${progress.examTarget} plan`;
+      persistProgress();
+      updateStats();
+      $("#settings-dialog").close();
+      showDueReminder();
+      showToast("Your study goal and reminder settings are saved on this device.");
+    });
+    $("#start-quiz").addEventListener("click", startQuiz);
+    $("#quiz-next").addEventListener("click", () => {
+      if (state.quiz.index >= state.quiz.items.length) {
+        finishQuiz();
+        return;
+      }
+      state.quiz.index += 1;
+      renderQuizQuestion();
+    });
+    $("#exit-quiz").addEventListener("click", () => {
+      state.quiz.active = false;
+      $("#quiz-session").hidden = true;
+      $("#start-quiz").focus();
+    });
+    $("#daily-goal-input").addEventListener("input", event => event.currentTarget.setCustomValidity(""));
+    document.addEventListener("visibilitychange", () => {
+      trackStudyTime();
+      if (document.visibilityState === "visible") showDueReminder();
+    });
+    window.addEventListener("focus", showDueReminder);
+    setInterval(trackStudyTime, 15000);
+    setInterval(showDueReminder, 60000);
+    $("#account-link").addEventListener("click", event => {
+      if (!authUser) {
+        event.preventDefault();
+        setAuthMode("login");
+        showLogin();
+        return;
+      }
+      event.preventDefault();
+      if (!authClient) {
+        showToast("Authentication is not configured.");
+        return;
+      }
+      authClient.auth.signOut().then(({ error }) => {
+        if (error) throw error;
+        authUser = null;
+        syncAccount();
+        showToast("You have logged out.");
+      }).catch(error => {
+        console.error("Could not sign out of Supabase.", error);
+        showToast(authErrorMessage(error));
+      });
+    });
+    $("#show-password").addEventListener("click", event => {
+      const password = $("#login-password");
+      const revealing = password.type === "password";
+      password.type = revealing ? "text" : "password";
+      event.currentTarget.textContent = revealing ? "Hide" : "Show";
+      event.currentTarget.setAttribute("aria-pressed", String(revealing));
+    });
+    $("#forgot-link").addEventListener("click", event => {
+      event.preventDefault();
+      if (!authClient) {
+        $("#login-notice").textContent = "Authentication is not configured yet. Add your Supabase project URL and publishable key first.";
+        return;
+      }
+      if (!$("#login-email").reportValidity()) return;
+      const email = $("#login-email").value.trim();
+      const redirectTo = getRedirectUrl();
+      authClient.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined).then(({ error }) => {
+        if (error) throw error;
+        $("#login-notice").textContent = "If an account exists for this email, a password reset link will be sent.";
+      }).catch(error => {
+        console.error("Could not send a password reset email.", error);
+        $("#login-notice").textContent = authErrorMessage(error);
+      });
+    });
+    $("#signup-link").addEventListener("click", event => {
+      event.preventDefault();
+      setAuthMode(authMode === "login" ? "signup" : "login");
+    });
+    $("[data-auth-home]").addEventListener("click", event => {
+      event.preventDefault();
+      navigate("home");
+      showDashboard();
+    });
+    $("#login-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      if (!authClient) {
+        $("#login-notice").textContent = "Authentication is not configured yet. Add your Supabase project URL and publishable key first.";
+        return;
+      }
+      const email = $("#login-email").value.trim();
+      const password = $("#login-password").value;
+      const submitButton = $("#auth-submit");
+      submitButton.disabled = true;
+      $("#login-notice").textContent = "";
+
+      (async () => {
+        try {
+          if (authMode === "signup") {
+            const displayName = $("#login-name").value.trim();
+            if (password !== $("#confirm-password").value) {
+              $("#login-notice").textContent = "The passwords do not match.";
+              return;
+            }
+            const redirectTo = getRedirectUrl();
+            const options = { data: { display_name: displayName } };
+            if (redirectTo) options.emailRedirectTo = redirectTo;
+            const { data, error } = await authClient.auth.signUp({ email, password, options });
+            if (error) throw error;
+            if (!data.session) {
+              setAuthMode("login");
+              $("#login-email").value = email;
+              $("#login-notice").textContent = "Account created. Check your inbox for the email confirmation link, then log in.";
+              return;
+            }
+            authUser = data.user;
+            syncAccount();
+            showDashboard();
+            return;
+          }
+
+          if (authMode === "reset") {
+            if (password !== $("#confirm-password").value) {
+              $("#login-notice").textContent = "The passwords do not match.";
+              return;
+            }
+            const { error } = await authClient.auth.updateUser({ password });
+            if (error) throw error;
+            $("#login-notice").textContent = "Your password has been updated.";
+            showDashboard();
+            return;
+          }
+
+          const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          authUser = data.user;
+          syncAccount();
+          showDashboard();
+        } catch (error) {
+          console.error("Supabase authentication request failed.", error);
+          $("#login-notice").textContent = authErrorMessage(error);
+        } finally {
+          submitButton.disabled = false;
+        }
+      })();
+    });
+
+    $("#cards-total").textContent = String(flashcards.length);
+    $("#pyq-total").textContent = String(questions.length);
+    const today = new Date();
+    $("#today-label").textContent = today.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }).toUpperCase();
+    $("#prep-plan-pill").textContent = progress.examTarget === "All exams"
+      ? "Your exam prep plan"
+      : `Your ${progress.examTarget} plan`;
+    const hour = today.getHours();
+    document.querySelector(".welcome-row h1").firstChild.textContent = `${hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}, `;
+    $$(".exam-card").forEach((card, index) => {
+      const exam = ["JEE Main", "JEE Advanced", "MHT CET"][index];
+      const examQuestions = questions.filter(question => question.exam === exam);
+      card.querySelector(".exam-meta").innerHTML = `<span><b>${new Set(examQuestions.map(question => question.chapter)).size}</b> chapters</span><span><b>${examQuestions.length}</b> practice Qs</span>`;
+    });
+    state.chapter = syncChapterOptions("#chapter-filter", flashcards, state.exam, state.subject, state.chapter);
+    state.topic = syncTopicOptions("#topic-filter", flashcards, state.exam, state.subject, state.chapter, state.topic);
+    state.questionChapter = syncChapterOptions("#pyq-chapter-filter", questions, state.questionExam, state.questionSubject, state.questionChapter);
+    state.questionTopic = syncTopicOptions("#pyq-topic-filter", questions, state.questionExam, state.questionSubject, state.questionChapter, state.questionTopic);
+    renderFlashcard();
+    renderQuestions();
+    renderRecentActivity();
+    updateStats();
+    showDueReminder();
+  </script>
+</body>
+</html>
