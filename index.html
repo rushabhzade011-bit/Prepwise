@@ -2825,29 +2825,40 @@
     window.addEventListener("focus", showDueReminder);
     setInterval(trackStudyTime, 15000);
     setInterval(showDueReminder, 60000);
-    $("#account-link").addEventListener("click", event => {
-      if (!authUser) {
-        event.preventDefault();
-        setAuthMode("login");
-        showLogin();
-        return;
-      }
-      event.preventDefault();
-      if (!authClient) {
-        showToast("Authentication is not configured.");
-        return;
-      }
-      authClient.auth.signOut().then(({ error }) => {
-        if (error) throw error;
-        authUser = null;
-        syncAccount();
-        showToast("You have logged out.");
-      }).catch(error => {
-        console.error("Could not sign out of Supabase.", error);
-        showToast(authErrorMessage(error));
-      });
-    });
-    $("#show-password").addEventListener("click", event => {
+    
+$("#account-link").addEventListener("click", async event => {
+  event.preventDefault();
+
+  if (!authUser) {
+    setAuthMode("login");
+    showLogin();
+    return;
+  }
+
+  if (!authClient) {
+    showToast("Authentication is not configured.");
+    return;
+  }
+
+  try {
+    const { error } = await authClient.auth.signOut();
+
+    if (error) throw error;
+
+    authUser = null;
+    syncAccount();
+
+    setAuthMode("login");
+    showLogin();
+
+    showToast("You have logged out.");
+  } catch (error) {
+    console.error("Could not sign out of Supabase.", error);
+    showToast(authErrorMessage(error));
+  }
+});
+    
+  $("#show-password").addEventListener("click", event => {
       const password = $("#login-password");
       const revealing = password.type === "password";
       password.type = revealing ? "text" : "password";
